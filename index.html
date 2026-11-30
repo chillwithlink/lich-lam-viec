@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lịch Làm Việc &amp; Ngày Nghỉ Việt Nam (Từ 2026)</title>
+  <title>Lịch Làm Việc &amp; Ngày Nghỉ Việt Nam (Từ 2027)</title>
   <style>
     /* ==========================================================================
-       1. BIẾN THIẾT KẾ & CẤU HÌNH CƠ BẢN (PURE CSS - CHẠY OFFLINE 100%)
+       1. BIẾN THIẾT KẾ & CẤU HÌNH CƠ BẢN (PURE CSS - 100% OFFLINE)
        ========================================================================== */
     :root {
       --bg-page: #f1f5f9;
@@ -19,48 +19,58 @@
       --text-secondary: #475569;
       --text-muted: #64748b;
 
-      /* Màu chủ đạo (Indigo) */
+      /* Màu chủ đạo */
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --primary-soft: #eef2ff;
       --primary-border: #c7d2fe;
 
-      /* Màu Ngày Lễ cố định Việt Nam (Tím lễ hội nổi bật) */
-      --hol-bg: #f5f3ff;
-      --hol-border: #a78bfa;
+      /* 1) Lễ / Tết chính thức (Tím lễ hội) */
       --hol-accent: #7c3aed;
+      --hol-bg: #f3e8ff;
+      --hol-border: #c4b5fd;
       --hol-text: #5b21b6;
       --hol-badge-bg: #7c3aed;
       --hol-badge-text: #ffffff;
-      --hol-soft-bg: #ede9fe;
 
-      /* Màu Nghỉ Chủ Nhật (Đỏ hồng nhạt) */
-      --sun-bg: #fff1f2;
-      --sun-border: #fecdd3;
+      /* 2) Nghỉ bù Lễ / Tết (Cam ấm) */
+      --comp-accent: #c2410c;
+      --comp-bg: #ffedd5;
+      --comp-border: #fdba74;
+      --comp-text: #9a3412;
+      --comp-badge-bg: #ea580c;
+      --comp-badge-text: #ffffff;
+
+      /* 3) Chủ Nhật (Đỏ hồng) */
+      --sun-accent: #be123c;
+      --sun-bg: #ffe4e6;
+      --sun-border: #fda4af;
       --sun-text: #be123c;
-      --sun-badge-bg: #ffe4e6;
+      --sun-badge-bg: #fecdd3;
       --sun-badge-text: #9f1239;
 
-      /* Màu Nghỉ Thứ 7 thứ 2 & thứ 4 (Xanh ngọc nổi bật) */
-      --sat-off-bg: #ecfdf5;
-      --sat-off-border: #a7f3d0;
+      /* 4) Thứ 7 nghỉ #2 & #4 (Xanh ngọc) */
+      --sat-off-accent: #047857;
+      --sat-off-bg: #d1fae5;
+      --sat-off-border: #6ee7b7;
       --sat-off-text: #047857;
-      --sat-off-badge-bg: #d1fae5;
+      --sat-off-badge-bg: #a7f3d0;
       --sat-off-badge-text: #065f46;
 
-      /* Màu Làm Thứ 7 thứ 1, 3, 5 (Vàng kem tinh tế) */
-      --sat-work-bg: #fffbeb;
-      --sat-work-border: #fde68a;
-      --sat-work-text: #92400e;
-      --sat-work-badge-bg: #fef3c7;
-      --sat-work-badge-text: #92400e;
+      /* 5) Thứ 7 đi làm #1, #3, #5 (Vàng kem nhẹ) */
+      --sat-work-accent: #a16207;
+      --sat-work-bg: #fef9c3;
+      --sat-work-border: #fde047;
+      --sat-work-text: #a16207;
+      --sat-work-badge-bg: #fef08a;
+      --sat-work-badge-text: #854d0e;
 
-      /* Màu Ngày Hôm Nay */
+      /* 6) Ngày hôm nay */
       --today-ring: #2563eb;
       --today-badge-bg: #2563eb;
       --today-badge-text: #ffffff;
 
-      /* Màu thông báo */
+      /* Lỗi */
       --error-bg: #fef2f2;
       --error-border: #fecaca;
       --error-text: #b91c1c;
@@ -88,7 +98,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-primary);
       line-height: 1.5;
@@ -106,27 +116,26 @@
       display: none !important;
     }
 
-    /* Ẩn ngày Âm lịch khi công tắc đang TẮT */
     .app-container.hide-lunar .lunar-tag {
       display: none !important;
     }
 
     /* ==========================================================================
-       2. KHUNG BỐ CỤC CHÍNH & HEADER
+       2. KHUNG CHÍNH & HEADER
        ========================================================================== */
     .app-container {
       width: 100%;
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 18px 16px 48px;
     }
 
     .app-header {
-      background: linear-gradient(135deg, #1e293b 0%, #312e81 60%, #4c1d95 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #5b21b6 100%);
       color: #ffffff;
       border-radius: var(--radius-lg);
-      padding: 22px 24px;
-      margin-bottom: 18px;
+      padding: 20px 24px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow-md);
       display: flex;
       flex-wrap: wrap;
@@ -148,22 +157,22 @@
       flex-shrink: 0;
       border-radius: var(--radius-md);
       background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .brand-text h1 {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       line-height: 1.25;
     }
 
     .brand-text p {
-      font-size: 0.86rem;
-      color: #dbeafe;
+      font-size: 0.85rem;
+      color: #e0e7ff;
       margin-top: 4px;
     }
 
@@ -182,14 +191,14 @@
     }
 
     /* ==========================================================================
-       3. NÚT BẤM, INPUT & CÔNG TẮC ÂM LỊCH
+       3. NÚT BẤM, INPUT & CÔNG TẮC
        ========================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 10px 15px;
+      padding: 9px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       font-size: 0.875rem;
@@ -218,7 +227,7 @@
     .btn-header {
       background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.26);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     .btn-header:hover {
@@ -227,7 +236,7 @@
 
     .btn-header-solid {
       background: #ffffff;
-      color: #1e293b;
+      color: #0f172a;
       border-color: #ffffff;
     }
 
@@ -267,6 +276,12 @@
       background: #e0e7ff;
     }
 
+    .btn-sm {
+      padding: 6px 11px;
+      min-height: 34px;
+      font-size: 0.8rem;
+    }
+
     .btn-chip {
       padding: 7px 13px;
       min-height: 36px;
@@ -292,12 +307,12 @@
     .form-select,
     .form-input {
       height: 40px;
-      padding: 0 12px;
+      padding: 0 11px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-medium);
       background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       transition: border-color var(--transition);
     }
@@ -310,34 +325,24 @@
     .form-input.year-input {
       width: 96px;
       text-align: center;
+      font-weight: 700;
     }
 
-    /* Công tắc Bật/Tắt Âm lịch */
-    .lunar-toggle-wrap {
+    /* Công tắc Switch */
+    .switch-row {
       display: inline-flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 8px 14px;
-      box-shadow: var(--shadow-sm);
       cursor: pointer;
       user-select: none;
-      min-height: 44px;
-    }
-
-    .lunar-toggle-label {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text-primary);
     }
 
     .toggle-switch {
       position: relative;
       display: inline-block;
-      width: 44px;
-      height: 24px;
+      width: 42px;
+      height: 23px;
       flex-shrink: 0;
     }
 
@@ -359,8 +364,8 @@
     .toggle-slider::before {
       content: "";
       position: absolute;
-      height: 18px;
-      width: 18px;
+      height: 17px;
+      width: 17px;
       left: 3px;
       bottom: 3px;
       background-color: #ffffff;
@@ -370,11 +375,11 @@
     }
 
     .toggle-switch input:checked + .toggle-slider {
-      background-color: var(--hol-accent);
+      background-color: var(--primary);
     }
 
     .toggle-switch input:checked + .toggle-slider::before {
-      transform: translateX(20px);
+      transform: translateX(19px);
     }
 
     .toggle-switch input:focus-visible + .toggle-slider {
@@ -383,45 +388,159 @@
     }
 
     /* ==========================================================================
-       4. THANH CHUYỂN CHẾ ĐỘ & BẢNG CHÚ THÍCH (LEGEND)
+       4. THANH CẤU HÌNH CÓ THỂ THU GỌN & THANH TAB + CHÚ THÍCH
        ========================================================================== */
-    .top-bar-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 18px;
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
     }
 
-    .toolbar-row {
+    .settings-card {
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .settings-bar-header {
+      width: 100%;
+      background: var(--bg-surface);
+      border: none;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--transition);
+    }
+
+    .settings-bar-header:hover {
+      background: var(--bg-subtle);
+    }
+
+    .settings-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      min-width: 0;
+    }
+
+    .settings-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .settings-summary-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cfg-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+    }
+
+    .cfg-pill.is-on {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .settings-chevron {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .settings-panel {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
+      align-items: stretch;
+    }
+
+    .setting-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .setting-item-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .setting-item-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .setting-item .form-select {
+      width: 100%;
+      height: 36px;
+      font-size: 0.82rem;
+      padding: 0 8px;
+    }
+
+    /* Thanh 3 Tab */
+    .top-nav-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .mode-tabs {
-      display: inline-flex;
+      display: flex;
+      flex-wrap: wrap;
       background: var(--bg-surface);
       padding: 5px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-light);
       box-shadow: var(--shadow-sm);
-      max-width: 100%;
+      gap: 5px;
     }
 
     .mode-tab {
-      flex: 1 1 auto;
+      flex: 1 1 180px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border: none;
       border-radius: var(--radius-sm);
       background: transparent;
       color: var(--text-secondary);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
       transition: all var(--transition);
@@ -436,50 +555,51 @@
     .mode-tab.active {
       background: var(--primary);
       color: #ffffff;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
     }
 
+    /* Bảng chú thích màu sắc */
     .legend-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 12px 16px;
+      padding: 11px 15px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 18px;
+      gap: 8px 16px;
     }
 
     .legend-title {
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--text-muted);
-      margin-right: 2px;
     }
 
     .legend-item {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 0.83rem;
+      font-size: 0.81rem;
       color: var(--text-secondary);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .legend-swatch {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       border-radius: 5px;
       border: 1.5px solid transparent;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.65rem;
+      font-size: 0.68rem;
       font-weight: 800;
+      line-height: 1;
     }
 
     .swatch-holiday {
@@ -488,19 +608,25 @@
       color: var(--hol-accent);
     }
 
+    .swatch-comp {
+      background: var(--comp-bg);
+      border-color: var(--comp-accent);
+      color: var(--comp-accent);
+    }
+
     .swatch-sun {
       background: var(--sun-bg);
-      border-color: #fb7185;
+      border-color: var(--sun-accent);
     }
 
     .swatch-sat-off {
       background: var(--sat-off-bg);
-      border-color: #34d399;
+      border-color: var(--sat-off-accent);
     }
 
     .swatch-sat-work {
       background: var(--sat-work-bg);
-      border-color: #fbbf24;
+      border-color: var(--sat-work-accent);
     }
 
     .swatch-work {
@@ -514,21 +640,14 @@
     }
 
     /* ==========================================================================
-       5. THẺ ĐIỀU KHIỂN & CẢNH BÁO
+       5. ĐIỀU KHIỂN, CẢNH BÁO & THẺ KPI (6 THẺ)
        ========================================================================== */
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-    }
-
     .control-card {
-      padding: 16px 18px;
-      margin-bottom: 16px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
     }
 
-    .single-controls-row {
+    .controls-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -545,7 +664,7 @@
     }
 
     .field-label {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       color: var(--text-secondary);
     }
@@ -557,25 +676,26 @@
       border: 1px solid var(--error-border);
       background: var(--error-bg);
       color: var(--error-text);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 500;
     }
 
-    /* ==========================================================================
-       6. THẺ THỐNG KÊ (5 KPI CARDS) & THANH TÓM TẮT NGÀY LỄ
-       ========================================================================== */
     .stats-grid {
       display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stats-grid.stats-5 {
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
     }
 
     .stat-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 14px 15px;
+      padding: 13px 13px 12px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
@@ -594,14 +714,16 @@
       background: var(--border-medium);
     }
 
-    .stat-card.stat-off::before { background: #4f46e5; }
-    .stat-card.stat-sun::before { background: #e11d48; }
-    .stat-card.stat-sat::before { background: #059669; }
-    .stat-card.stat-hol::before { background: #7c3aed; }
+    .stat-card.stat-off::before { background: var(--primary); }
+    .stat-card.stat-sun::before { background: var(--sun-accent); }
+    .stat-card.stat-sat::before { background: var(--sat-off-accent); }
+    .stat-card.stat-hol::before { background: var(--hol-accent); }
+    .stat-card.stat-comp::before { background: var(--comp-accent); }
     .stat-card.stat-work::before { background: #0284c7; }
+    .stat-card.stat-year::before { background: #0f172a; }
 
     .stat-label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
@@ -609,139 +731,31 @@
     }
 
     .stat-value {
-      font-size: 1.5rem;
+      font-size: 1.38rem;
       font-weight: 800;
       color: var(--text-primary);
       line-height: 1.2;
     }
 
     .stat-card.stat-off .stat-value { color: var(--primary); }
-    .stat-card.stat-sun .stat-value { color: var(--sun-text); }
-    .stat-card.stat-sat .stat-value { color: var(--sat-off-text); }
-    .stat-card.stat-hol .stat-value { color: var(--hol-text); }
+    .stat-card.stat-sun .stat-value { color: var(--sun-accent); }
+    .stat-card.stat-sat .stat-value { color: var(--sat-off-accent); }
+    .stat-card.stat-hol .stat-value { color: var(--hol-accent); }
+    .stat-card.stat-comp .stat-value { color: var(--comp-accent); }
     .stat-card.stat-work .stat-value { color: #0369a1; }
 
     .stat-detail {
-      font-size: 0.77rem;
+      font-size: 0.74rem;
       color: var(--text-secondary);
-      margin-top: 2px;
       line-height: 1.35;
     }
 
-    .stat-detail.highlight-overlap {
-      color: var(--hol-text);
-      font-weight: 600;
-    }
-
-    /* Thanh tóm tắt Ngày Lễ trong tháng / khoảng tra cứu */
-    .holiday-strip {
-      background: linear-gradient(135deg, #faf5ff 0%, #f5f3ff 100%);
-      border: 1.5px solid #ddd6fe;
-      border-radius: var(--radius-md);
-      padding: 13px 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .holiday-strip-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .holiday-strip-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--hol-text);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .holiday-strip-count {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: var(--radius-full);
-      background: var(--hol-soft-bg);
-      color: var(--hol-text);
-    }
-
-    .holiday-items-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .holiday-item-btn {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 11px;
-      border-radius: var(--radius-sm);
-      background: #ffffff;
-      border: 1px solid #d8b4fe;
-      font-size: 0.82rem;
-      color: var(--text-primary);
-      cursor: pointer;
-      transition: all var(--transition);
-      text-align: left;
-    }
-
-    .holiday-item-btn:hover {
-      border-color: var(--hol-accent);
-      background: #fdfaff;
-      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.14);
-      transform: translateY(-1px);
-    }
-
-    .holiday-item-date {
-      font-weight: 800;
-      color: var(--hol-text);
-    }
-
-    .holiday-item-lunar {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .holiday-item-note {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: var(--radius-full);
-    }
-
-    .note-overlap-sun {
-      background: var(--sun-badge-bg);
-      color: var(--sun-badge-text);
-    }
-
-    .note-overlap-sat-off {
-      background: var(--sat-off-badge-bg);
-      color: var(--sat-off-badge-text);
-    }
-
-    .note-replace-sat-work {
-      background: var(--sat-work-badge-bg);
-      color: var(--sat-work-badge-text);
-    }
-
-    .holiday-empty-note {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
     /* ==========================================================================
-       7. LỊCH THÁNG CHÍNH (CHẾ ĐỘ XEM TỪNG THÁNG)
+       6. LỊCH THÁNG CHÍNH (TAB 1)
        ========================================================================== */
     .calendar-card {
-      padding: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
 
     .calendar-card-header {
@@ -750,19 +764,32 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border-light);
     }
 
     .calendar-month-title {
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--text-primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .calendar-canchi-sub {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--hol-accent);
+      background: var(--hol-bg);
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
     }
 
     .calendar-hint {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
@@ -776,7 +803,7 @@
     .weekday-cell {
       text-align: center;
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 8px 4px;
       border-radius: var(--radius-sm);
       background: var(--bg-subtle);
@@ -786,14 +813,14 @@
 
     .weekday-cell.is-sat {
       color: var(--sat-off-text);
-      background: #f0fdf4;
-      border-color: #dcfce7;
+      background: #ecfdf5;
+      border-color: #a7f3d0;
     }
 
     .weekday-cell.is-sun {
       color: var(--sun-text);
       background: #fff1f2;
-      border-color: #ffe4e6;
+      border-color: #fecdd3;
     }
 
     .days-grid {
@@ -803,17 +830,17 @@
     }
 
     .day-blank {
-      min-height: 100px;
+      min-height: 102px;
       border-radius: var(--radius-md);
       background: #f8fafc;
       border: 1px dashed #e2e8f0;
-      opacity: 0.6;
+      opacity: 0.65;
     }
 
     .day-cell {
       position: relative;
-      min-height: 100px;
-      padding: 9px 9px 8px;
+      min-height: 102px;
+      padding: 8px 9px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border-light);
       background: var(--bg-surface);
@@ -856,17 +883,20 @@
     }
 
     .day-number {
-      font-size: 1.15rem;
+      font-size: 1.14rem;
       font-weight: 800;
       line-height: 1.1;
       color: var(--text-primary);
     }
 
-    .holiday-star {
+    .day-symbol {
       font-size: 0.85rem;
-      color: var(--hol-accent);
+      font-weight: 800;
       line-height: 1;
     }
+
+    .symbol-hol { color: var(--hol-accent); }
+    .symbol-comp { color: var(--comp-accent); }
 
     .lunar-tag {
       font-size: 0.7rem;
@@ -879,7 +909,7 @@
 
     .lunar-tag.lunar-special {
       color: #b45309;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .day-badges {
@@ -897,9 +927,8 @@
       border-radius: var(--radius-full);
       background: var(--today-badge-bg);
       color: var(--today-badge-text);
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
       white-space: nowrap;
     }
 
@@ -908,7 +937,7 @@
       max-width: 100%;
       padding: 3px 7px;
       border-radius: 6px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       line-height: 1.2;
       white-space: nowrap;
@@ -921,7 +950,7 @@
       max-width: 100%;
       padding: 2px 6px;
       border-radius: 5px;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 700;
       line-height: 1.15;
       white-space: nowrap;
@@ -929,43 +958,36 @@
       text-overflow: ellipsis;
     }
 
-    /* Các trạng thái ô ngày */
+    /* Các kiểu ô ngày */
     .day-cell.type-holiday {
       background: var(--hol-bg);
       border-color: var(--hol-border);
-      box-shadow: inset 3px 0 0 var(--hol-accent);
+      box-shadow: inset 3.5px 0 0 var(--hol-accent);
     }
-    .day-cell.type-holiday .day-number {
-      color: var(--hol-text);
-    }
+    .day-cell.type-holiday .day-number { color: var(--hol-text); }
     .day-cell.type-holiday .status-badge {
       background: var(--hol-badge-bg);
       color: var(--hol-badge-text);
     }
-    .day-cell.type-holiday .lunar-tag {
-      color: #6d28d9;
-    }
+    .day-cell.type-holiday .lunar-tag { color: #6d28d9; }
 
-    .sub-badge.sub-sun {
-      background: var(--sun-badge-bg);
-      color: var(--sun-badge-text);
+    .day-cell.type-comp {
+      background: var(--comp-bg);
+      border-color: var(--comp-border);
+      box-shadow: inset 3.5px 0 0 var(--comp-accent);
     }
-    .sub-badge.sub-sat-off {
-      background: var(--sat-off-badge-bg);
-      color: var(--sat-off-badge-text);
+    .day-cell.type-comp .day-number { color: var(--comp-text); }
+    .day-cell.type-comp .status-badge {
+      background: var(--comp-badge-bg);
+      color: var(--comp-badge-text);
     }
-    .sub-badge.sub-sat-work {
-      background: var(--sat-work-badge-bg);
-      color: var(--sat-work-badge-text);
-    }
+    .day-cell.type-comp .lunar-tag { color: #9a3412; }
 
     .day-cell.type-sunday {
       background: var(--sun-bg);
       border-color: var(--sun-border);
     }
-    .day-cell.type-sunday .day-number {
-      color: var(--sun-text);
-    }
+    .day-cell.type-sunday .day-number { color: var(--sun-text); }
     .day-cell.type-sunday .status-badge {
       background: var(--sun-badge-bg);
       color: var(--sun-badge-text);
@@ -975,9 +997,7 @@
       background: var(--sat-off-bg);
       border-color: var(--sat-off-border);
     }
-    .day-cell.type-sat-off .day-number {
-      color: var(--sat-off-text);
-    }
+    .day-cell.type-sat-off .day-number { color: var(--sat-off-text); }
     .day-cell.type-sat-off .status-badge {
       background: var(--sat-off-badge-bg);
       color: var(--sat-off-badge-text);
@@ -987,9 +1007,7 @@
       background: var(--sat-work-bg);
       border-color: var(--sat-work-border);
     }
-    .day-cell.type-sat-work .day-number {
-      color: var(--sat-work-text);
-    }
+    .day-cell.type-sat-work .day-number { color: var(--sat-work-text); }
     .day-cell.type-sat-work .status-badge {
       background: var(--sat-work-badge-bg);
       color: var(--sat-work-badge-text);
@@ -997,22 +1015,145 @@
     }
 
     .day-cell.type-weekday .work-subtle {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: #94a3b8;
       font-weight: 500;
     }
 
+    .sub-badge.sub-sun { background: var(--sun-badge-bg); color: var(--sun-badge-text); }
+    .sub-badge.sub-sat-off { background: var(--sat-off-badge-bg); color: var(--sat-off-badge-text); }
+    .sub-badge.sub-sat-work { background: var(--sat-work-badge-bg); color: var(--sat-work-badge-text); }
+    .sub-badge.sub-comp-ref { background: #fed7aa; color: #9a3412; }
+
     .day-cell.is-today {
       border: 2px solid var(--today-ring) !important;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
     }
-
     .day-cell.type-holiday.is-today {
-      box-shadow: inset 3px 0 0 var(--hol-accent), 0 0 0 3px rgba(37, 99, 235, 0.18);
+      box-shadow: inset 3.5px 0 0 var(--hol-accent), 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+    .day-cell.type-comp.is-today {
+      box-shadow: inset 3.5px 0 0 var(--comp-accent), 0 0 0 3px rgba(37, 99, 235, 0.2);
     }
 
     /* ==========================================================================
-       8. CHẾ ĐỘ TRA CỨU KHOẢNG THỜI GIAN
+       7. THANH DANH SÁCH LỄ / TẾT & NGHỈ BÙ
+       ========================================================================== */
+    .holiday-strip {
+      background: linear-gradient(135deg, #faf5ff 0%, #fff7ed 100%);
+      border: 1.5px solid #ddd6fe;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .holiday-strip-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .holiday-strip-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--hol-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .holiday-strip-counts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .count-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+    }
+
+    .count-chip.chip-hol { background: var(--hol-bg); color: var(--hol-text); border: 1px solid var(--hol-border); }
+    .count-chip.chip-comp { background: var(--comp-bg); color: var(--comp-text); border: 1px solid var(--comp-border); }
+
+    .holiday-items-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .holiday-item-btn {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      border: 1px solid #d8b4fe;
+      font-size: 0.81rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all var(--transition);
+      text-align: left;
+    }
+
+    .holiday-item-btn.is-comp-item {
+      border-color: var(--comp-border);
+      background: #fffaf5;
+    }
+
+    .holiday-item-btn:hover {
+      border-color: var(--hol-accent);
+      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .holiday-item-btn.is-comp-item:hover {
+      border-color: var(--comp-accent);
+      box-shadow: 0 2px 6px rgba(194, 65, 12, 0.15);
+    }
+
+    .holiday-item-date {
+      font-weight: 800;
+      color: var(--hol-text);
+    }
+
+    .holiday-item-btn.is-comp-item .holiday-item-date {
+      color: var(--comp-text);
+    }
+
+    .holiday-item-lunar {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .holiday-item-note {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+    }
+
+    .note-sun { background: var(--sun-badge-bg); color: var(--sun-badge-text); }
+    .note-sat-off { background: var(--sat-off-badge-bg); color: var(--sat-off-badge-text); }
+    .note-sat-work { background: var(--sat-work-badge-bg); color: var(--sat-work-badge-text); }
+    .note-comp { background: var(--comp-bg); color: var(--comp-text); }
+
+    .holiday-empty-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       8. TAB 2: TRA CỨU KHOẢNG THỜI GIAN
        ========================================================================== */
     .range-form-grid {
       display: flex;
@@ -1034,8 +1175,8 @@
     }
 
     .quick-presets-row {
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 13px;
+      padding-top: 13px;
       border-top: 1px solid var(--border-light);
       display: flex;
       flex-wrap: wrap;
@@ -1043,7 +1184,7 @@
       gap: 8px;
     }
 
-    .range-summary-header {
+    .section-heading-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1052,7 +1193,7 @@
       margin-bottom: 12px;
     }
 
-    .range-summary-title {
+    .section-heading-title {
       font-size: 1.06rem;
       font-weight: 800;
       color: var(--text-primary);
@@ -1061,14 +1202,14 @@
     .range-calendars-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
 
     .mini-month-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 15px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
@@ -1081,20 +1222,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 10px;
+      padding-bottom: 9px;
       border-bottom: 1px solid var(--border-light);
     }
 
     .mini-month-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--text-primary);
     }
 
     .mini-month-pill {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: var(--radius-full);
       background: var(--primary-soft);
       color: var(--primary);
@@ -1103,11 +1244,11 @@
     .mini-month-stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 10px;
-      font-size: 0.78rem;
+      gap: 5px 9px;
+      font-size: 0.76rem;
       color: var(--text-secondary);
       background: var(--bg-subtle);
-      padding: 8px 10px;
+      padding: 7px 10px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-light);
     }
@@ -1115,6 +1256,7 @@
     .mini-stat-sun { color: var(--sun-text); font-weight: 700; }
     .mini-stat-sat { color: var(--sat-off-text); font-weight: 700; }
     .mini-stat-hol { color: var(--hol-text); font-weight: 700; }
+    .mini-stat-comp { color: var(--comp-text); font-weight: 700; }
 
     .mini-weekday-row {
       display: grid;
@@ -1124,7 +1266,7 @@
 
     .mini-weekday-cell {
       text-align: center;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       padding: 5px 2px;
       color: var(--text-muted);
@@ -1133,7 +1275,7 @@
     }
 
     .mini-weekday-cell.is-sun { color: var(--sun-text); background: #fff1f2; }
-    .mini-weekday-cell.is-sat { color: var(--sat-off-text); background: #f0fdf4; }
+    .mini-weekday-cell.is-sat { color: var(--sat-off-text); background: #ecfdf5; }
 
     .mini-days-grid {
       display: grid;
@@ -1181,15 +1323,15 @@
     }
 
     .mini-day-cell .day-number {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 800;
     }
 
     .mini-day-cell .lunar-tag {
-      font-size: 0.58rem;
+      font-size: 0.57rem;
     }
 
-    .mini-day-cell .mini-tags-wrap {
+    .mini-tags-wrap {
       width: 100%;
       display: flex;
       flex-direction: column;
@@ -1197,8 +1339,8 @@
       gap: 2px;
     }
 
-    .mini-day-cell .mini-tag {
-      font-size: 0.59rem;
+    .mini-tag {
+      font-size: 0.58rem;
       font-weight: 700;
       padding: 1px 4px;
       border-radius: 4px;
@@ -1212,12 +1354,23 @@
     .mini-day-cell.type-holiday {
       background: var(--hol-bg);
       border-color: var(--hol-border);
-      box-shadow: inset 2px 0 0 var(--hol-accent);
+      box-shadow: inset 2.5px 0 0 var(--hol-accent);
     }
     .mini-day-cell.type-holiday .day-number { color: var(--hol-text); }
     .mini-day-cell.type-holiday .mini-tag.tag-primary {
       background: var(--hol-badge-bg);
       color: var(--hol-badge-text);
+    }
+
+    .mini-day-cell.type-comp {
+      background: var(--comp-bg);
+      border-color: var(--comp-border);
+      box-shadow: inset 2.5px 0 0 var(--comp-accent);
+    }
+    .mini-day-cell.type-comp .day-number { color: var(--comp-text); }
+    .mini-day-cell.type-comp .mini-tag.tag-primary {
+      background: var(--comp-badge-bg);
+      color: var(--comp-badge-text);
     }
 
     .mini-day-cell.type-sunday {
@@ -1251,21 +1404,9 @@
       font-weight: 600;
     }
 
-    .mini-day-cell .mini-tag.tag-sub-sun {
-      background: var(--sun-badge-bg);
-      color: var(--sun-badge-text);
-      font-size: 0.54rem;
-    }
-    .mini-day-cell .mini-tag.tag-sub-sat-off {
-      background: var(--sat-off-badge-bg);
-      color: var(--sat-off-badge-text);
-      font-size: 0.54rem;
-    }
-    .mini-day-cell .mini-tag.tag-sub-sat-work {
-      background: var(--sat-work-badge-bg);
-      color: var(--sat-work-badge-text);
-      font-size: 0.54rem;
-    }
+    .mini-tag.tag-sub-sun { background: var(--sun-badge-bg); color: var(--sun-badge-text); font-size: 0.53rem; }
+    .mini-tag.tag-sub-sat-off { background: var(--sat-off-badge-bg); color: var(--sat-off-badge-text); font-size: 0.53rem; }
+    .mini-tag.tag-sub-sat-work { background: var(--sat-work-badge-bg); color: var(--sat-work-badge-text); font-size: 0.53rem; }
 
     .mini-day-cell.is-today {
       border: 2px solid var(--today-ring) !important;
@@ -1273,19 +1414,184 @@
     }
 
     .mini-today-dot {
-      font-size: 0.54rem;
+      font-size: 0.53rem;
       font-weight: 800;
       color: var(--today-badge-bg);
       line-height: 1;
     }
 
     /* ==========================================================================
-       9. MODAL CHI TIẾT NGÀY & TOAST THÔNG BÁO
+       9. TAB 3: TỔNG HỢP LỄ / TẾT NĂM
+       ========================================================================== */
+    .year-table-card {
+      padding: 18px;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .holiday-year-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 760px;
+      font-size: 0.87rem;
+    }
+
+    .holiday-year-table thead th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.77rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 12px 13px;
+      text-align: left;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1.5px solid var(--border-medium);
+    }
+
+    .holiday-year-table thead th:first-child {
+      border-left: 1px solid var(--border-light);
+      border-top-left-radius: var(--radius-sm);
+    }
+
+    .holiday-year-table thead th:last-child {
+      border-right: 1px solid var(--border-light);
+      border-top-right-radius: var(--radius-sm);
+      text-align: right;
+    }
+
+    .holiday-year-table tbody td {
+      padding: 13px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    .holiday-year-table tbody tr:hover td {
+      background: #fafaff;
+    }
+
+    .holiday-year-table tbody td:last-child {
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    .period-name-cell {
+      font-weight: 800;
+      color: var(--hol-text);
+      font-size: 0.93rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .period-sub-rule {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .period-date-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .period-date-list li {
+      font-size: 0.83rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .date-strong {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .lunar-inline {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .comp-pill-box {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .comp-badge-line {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--comp-bg);
+      border: 1px solid var(--comp-border);
+      color: var(--comp-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .no-comp-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .streak-box {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 800;
+      align-self: flex-start;
+    }
+
+    .streak-range {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .year-table-footnote {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       10. MODAL CHI TIẾT NGÀY & TOAST
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.5);
+      background: rgba(15, 23, 42, 0.52);
       backdrop-filter: blur(3px);
       display: flex;
       align-items: center;
@@ -1304,11 +1610,12 @@
 
     .modal-dialog {
       width: 100%;
-      max-width: 470px;
+      max-width: 490px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: var(--bg-surface);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
-      overflow: hidden;
       transform: translateY(10px) scale(0.98);
       transition: transform 0.2s ease;
     }
@@ -1318,17 +1625,20 @@
     }
 
     .modal-header {
-      padding: 16px 20px;
+      padding: 15px 20px;
       background: var(--bg-subtle);
       border-bottom: 1px solid var(--border-light);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
     }
 
     .modal-title {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--text-primary);
     }
@@ -1355,11 +1665,11 @@
     }
 
     .modal-body {
-      padding: 20px;
+      padding: 18px 20px;
     }
 
     .detail-date-hero {
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--text-primary);
       line-height: 1.25;
@@ -1386,70 +1696,67 @@
       gap: 5px;
       padding: 5px 12px;
       border-radius: var(--radius-full);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
     }
 
-    .pill-holiday {
-      background: var(--hol-badge-bg);
-      color: var(--hol-badge-text);
-    }
-    .pill-off-sun {
-      background: var(--sun-badge-bg);
-      color: var(--sun-badge-text);
-    }
-    .pill-off-sat {
-      background: var(--sat-off-badge-bg);
-      color: var(--sat-off-badge-text);
-    }
-    .pill-work {
-      background: #e0f2fe;
-      color: #0369a1;
-    }
-    .pill-work-sat {
-      background: var(--sat-work-badge-bg);
-      color: var(--sat-work-badge-text);
-    }
-    .pill-today {
-      background: var(--today-badge-bg);
-      color: #ffffff;
-    }
+    .pill-holiday { background: var(--hol-badge-bg); color: var(--hol-badge-text); }
+    .pill-comp { background: var(--comp-badge-bg); color: var(--comp-badge-text); }
+    .pill-off-sun { background: var(--sun-badge-bg); color: var(--sun-badge-text); }
+    .pill-off-sat { background: var(--sat-off-badge-bg); color: var(--sat-off-badge-text); }
+    .pill-work { background: #e0f2fe; color: #0369a1; }
+    .pill-work-sat { background: var(--sat-work-badge-bg); color: var(--sat-work-badge-text); }
+    .pill-today { background: var(--today-badge-bg); color: #ffffff; }
 
-    .detail-holiday-banner {
-      background: #faf5ff;
-      border: 1.5px solid #d8b4fe;
+    .detail-banner {
       border-radius: var(--radius-md);
       padding: 12px 14px;
       margin-bottom: 12px;
     }
 
-    .detail-holiday-name {
-      font-size: 0.98rem;
+    .detail-banner.banner-hol {
+      background: #faf5ff;
+      border: 1.5px solid var(--hol-border);
+    }
+
+    .detail-banner.banner-comp {
+      background: #fff7ed;
+      border: 1.5px solid var(--comp-border);
+    }
+
+    .detail-banner-title {
+      font-size: 0.96rem;
       font-weight: 800;
-      color: var(--hol-text);
       margin-bottom: 4px;
     }
 
-    .detail-overlap-alert {
-      margin-top: 6px;
+    .banner-hol .detail-banner-title { color: var(--hol-text); }
+    .banner-comp .detail-banner-title { color: var(--comp-text); }
+
+    .detail-banner-sub {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .detail-alert-inline {
+      margin-top: 8px;
       padding: 7px 10px;
       border-radius: var(--radius-sm);
-      background: #fff1f2;
-      border: 1px solid #fecdd3;
-      color: #9f1239;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
     }
 
-    .detail-replace-alert {
-      margin-top: 6px;
-      padding: 7px 10px;
-      border-radius: var(--radius-sm);
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      font-size: 0.82rem;
-      font-weight: 700;
+    .alert-overlap {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #9f1239;
+    }
+
+    .alert-replace {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      color: #854d0e;
     }
 
     .detail-reason-box {
@@ -1461,15 +1768,15 @@
     }
 
     .detail-reason-label {
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 800;
       text-transform: uppercase;
       color: var(--text-muted);
       margin-bottom: 4px;
     }
 
     .detail-reason-text {
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-weight: 600;
       color: var(--text-primary);
     }
@@ -1479,7 +1786,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-secondary);
     }
 
@@ -1508,7 +1815,6 @@
       justify-content: flex-end;
     }
 
-    /* Toast */
     .toast-container {
       position: fixed;
       right: 16px;
@@ -1521,15 +1827,15 @@
     }
 
     .toast-item {
-      padding: 12px 16px;
+      padding: 11px 15px;
       border-radius: var(--radius-md);
-      background: #1e293b;
+      background: #0f172a;
       color: #ffffff;
-      font-size: 0.875rem;
+      font-size: 0.86rem;
       font-weight: 500;
       box-shadow: var(--shadow-lg);
       border-left: 4px solid var(--primary);
-      animation: toastSlideIn 0.22s ease;
+      animation: toastSlideIn 0.2s ease;
     }
 
     .toast-item.toast-success { border-left-color: #10b981; }
@@ -1541,17 +1847,22 @@
     }
 
     .app-footer {
-      margin-top: 28px;
+      margin-top: 26px;
       text-align: center;
       font-size: 0.8rem;
       color: var(--text-muted);
+      line-height: 1.5;
     }
 
     /* ==========================================================================
-       10. RESPONSIVE CHO TABLET & ĐIỆN THOẠI
+       11. RESPONSIVE CHO TABLET & MOBILE
        ========================================================================== */
-    @media (max-width: 980px) {
-      .stats-grid {
+    @media (max-width: 1024px) {
+      .settings-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stats-grid,
+      .stats-grid.stats-5 {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .range-calendars-grid {
@@ -1565,16 +1876,16 @@
       }
 
       .app-header {
-        padding: 16px;
+        padding: 15px;
         border-radius: var(--radius-md);
       }
 
       .brand-text h1 {
-        font-size: 1.08rem;
+        font-size: 1.06rem;
       }
 
       .brand-text p {
-        font-size: 0.78rem;
+        font-size: 0.77rem;
       }
 
       .header-actions {
@@ -1585,39 +1896,38 @@
         flex: 1 1 auto;
       }
 
-      .toolbar-row {
-        flex-direction: column;
-        align-items: stretch;
+      .settings-panel {
+        grid-template-columns: 1fr;
+        padding: 12px;
       }
 
       .mode-tabs {
-        width: 100%;
+        flex-direction: column;
       }
 
       .mode-tab {
-        padding: 9px 10px;
-        font-size: 0.84rem;
+        flex: 1 1 auto;
+        width: 100%;
+        padding: 9px 12px;
+        font-size: 0.86rem;
       }
 
-      .lunar-toggle-wrap {
-        justify-content: space-between;
-      }
-
-      .stats-grid {
+      .stats-grid,
+      .stats-grid.stats-5 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
 
-      .stat-card:last-child {
+      .stats-grid.stats-5 .stat-card:last-child {
         grid-column: span 2;
       }
 
       .stat-card {
-        padding: 11px 12px;
+        padding: 10px 11px;
       }
 
       .stat-value {
-        font-size: 1.28rem;
+        font-size: 1.2rem;
       }
 
       .calendar-card {
@@ -1630,13 +1940,13 @@
       }
 
       .weekday-cell {
-        font-size: 0.74rem;
+        font-size: 0.73rem;
         padding: 6px 2px;
       }
 
       .day-blank,
       .day-cell {
-        min-height: 76px;
+        min-height: 78px;
         padding: 5px 4px;
         border-radius: 8px;
       }
@@ -1645,7 +1955,7 @@
         font-size: 0.92rem;
       }
 
-      .holiday-star {
+      .day-symbol {
         font-size: 0.68rem;
       }
 
@@ -1659,7 +1969,7 @@
       }
 
       .status-badge {
-        font-size: 0.58rem;
+        font-size: 0.57rem;
         padding: 2px 3px;
         white-space: normal;
         word-break: break-word;
@@ -1667,7 +1977,7 @@
       }
 
       .sub-badge {
-        font-size: 0.53rem;
+        font-size: 0.52rem;
         padding: 1.5px 3px;
         white-space: normal;
         line-height: 1.1;
@@ -1677,7 +1987,7 @@
         display: none;
       }
 
-      .single-controls-row {
+      .controls-row {
         flex-direction: column;
         align-items: stretch;
       }
@@ -1718,26 +2028,30 @@
       }
 
       .mini-day-cell .day-number {
-        font-size: 0.78rem;
+        font-size: 0.76rem;
       }
 
       .mini-day-cell .lunar-tag {
         font-size: 0.5rem;
       }
 
-      .mini-day-cell .mini-tag {
-        font-size: 0.52rem;
+      .mini-tag {
+        font-size: 0.51rem;
         padding: 1px 2px;
+      }
+
+      .year-table-card {
+        padding: 12px;
       }
     }
 
     /* ==========================================================================
-       11. CHẾ ĐỘ IN ẤN (@MEDIA PRINT)
+       12. CHẾ ĐỘ IN ẤN (@MEDIA PRINT)
        ========================================================================== */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 11mm;
+        margin: 10mm;
       }
 
       body {
@@ -1749,12 +2063,14 @@
 
       .no-print,
       .header-actions,
-      .toolbar-row,
+      .settings-card,
+      .mode-tabs,
       .control-card,
       .calendar-hint,
       .modal-backdrop,
       .toast-container,
-      .app-footer {
+      .app-footer,
+      .btn-jump-cal {
         display: none !important;
       }
 
@@ -1769,7 +2085,7 @@
         color: #0f172a !important;
         border: 1.5px solid #cbd5e1;
         box-shadow: none;
-        padding: 12px 16px;
+        padding: 11px 15px;
         margin-bottom: 10px;
       }
 
@@ -1800,39 +2116,42 @@
       }
 
       .legend-card {
-        padding: 8px 12px;
+        padding: 7px 11px;
         margin-bottom: 10px;
       }
 
       .stats-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-        gap: 8px;
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+        gap: 6px;
         margin-bottom: 10px;
         break-inside: avoid;
+      }
+
+      .stats-grid.stats-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
       }
 
       .stat-card {
-        padding: 8px 10px;
+        padding: 7px 8px;
       }
 
       .stat-value {
-        font-size: 1.15rem;
-      }
-
-      .holiday-strip {
-        padding: 8px 12px;
-        margin-bottom: 10px;
-        break-inside: avoid;
+        font-size: 1.05rem;
       }
 
       .calendar-card {
-        padding: 12px;
+        padding: 10px;
         break-inside: avoid;
       }
 
       .day-cell,
       .day-blank {
-        min-height: 74px;
+        min-height: 70px;
+      }
+
+      .holiday-strip {
+        padding: 9px 11px;
+        break-inside: avoid;
       }
 
       .range-calendars-grid {
@@ -1843,7 +2162,17 @@
       .mini-month-card {
         break-inside: avoid;
         page-break-inside: avoid;
-        padding: 10px;
+        padding: 9px;
+      }
+
+      .holiday-year-table {
+        min-width: 0;
+        font-size: 0.78rem;
+      }
+
+      .holiday-year-table th:last-child,
+      .holiday-year-table td:last-child {
+        display: none !important;
       }
     }
   </style>
@@ -1863,8 +2192,8 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Lịch Làm Việc &amp; Ngày Nghỉ Việt Nam (Từ 2026)</h1>
-          <p>Nghỉ Chủ Nhật, Thứ 7 thứ 2 &amp; thứ 4 + 5 Ngày Lễ cố định VN (kèm Âm lịch UTC+7)</p>
+          <h1>Lịch Làm Việc &amp; Ngày Nghỉ Việt Nam (Từ 2027)</h1>
+          <p>Nghỉ CN, Thứ 7 #2 &amp; #4 + Trọn bộ 11 ngày Lễ/Tết VN (BLLĐ 2019) &amp; Tự động tính Nghỉ bù</p>
           <div id="print-period-info" class="print-period-info"></div>
         </div>
       </div>
@@ -1878,7 +2207,7 @@
           </svg>
           In lịch
         </button>
-        <button type="button" id="btn-download" class="btn btn-header-solid" title="Tải về file HTML chạy độc lập không cần mạng">
+        <button type="button" id="btn-download" class="btn btn-header-solid" title="Tải về file HTML chạy độc lập ngoại tuyến">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
@@ -1889,60 +2218,121 @@
       </div>
     </header>
 
-    <!-- ==================== THANH CÔNG CỤ & CHÚ THÍCH ==================== -->
-    <div class="top-bar-grid">
-      <div class="toolbar-row no-print">
-        <nav class="mode-tabs" role="tablist" aria-label="Chế độ xem lịch">
-          <button type="button" id="tab-single" class="mode-tab active" role="tab" aria-selected="true" aria-controls="panel-single">
+    <!-- ==================== THANH CẤU HÌNH (CÓ THỂ THU GỌN) ==================== -->
+    <section class="card settings-card no-print" aria-label="Cấu hình lịch và quy tắc nghỉ lễ">
+      <button type="button" id="btn-toggle-settings" class="settings-bar-header" aria-expanded="true" aria-controls="settings-panel">
+        <div class="settings-title-group">
+          <span class="settings-title">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
-            Xem từng tháng
-          </button>
-          <button type="button" id="tab-range" class="mode-tab" role="tab" aria-selected="false" aria-controls="panel-range">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-            </svg>
-            Tra cứu khoảng thời gian
-          </button>
-        </nav>
-
-        <!-- Công tắc bật/tắt hiển thị ngày Âm lịch -->
-        <label class="lunar-toggle-wrap" for="toggle-lunar">
-          <span class="lunar-toggle-label">Hiển thị ngày Âm lịch</span>
-          <span class="toggle-switch">
-            <input type="checkbox" id="toggle-lunar" checked aria-label="Bật hoặc tắt hiển thị ngày Âm lịch">
-            <span class="toggle-slider"></span>
+            Tùy chọn cấu hình lịch
           </span>
-        </label>
-      </div>
+          <div id="settings-summary-badges" class="settings-summary-badges"></div>
+        </div>
+        <span id="settings-chevron-text" class="settings-chevron">Thu gọn &#9650;</span>
+      </button>
 
-      <!-- Bảng chú thích màu sắc (Legend) -->
-      <section class="legend-card" aria-label="Chú thích màu sắc">
-        <span class="legend-title">Chú thích:</span>
+      <div id="settings-panel" class="settings-panel">
+        <!-- 1. Hiển thị Âm lịch -->
+        <div class="setting-item">
+          <label class="switch-row" for="cfg-lunar">
+            <span class="setting-item-label">Hiển thị ngày Âm lịch</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="cfg-lunar" checked>
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <span class="setting-item-desc">Chuẩn thiên văn Việt Nam múi giờ UTC+7, tự đánh dấu tháng nhuận (N).</span>
+        </div>
+
+        <!-- 2. Tự động tính ngày nghỉ bù -->
+        <div class="setting-item">
+          <label class="switch-row" for="cfg-comp">
+            <span class="setting-item-label">Tự động tính ngày nghỉ bù</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="cfg-comp" checked>
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <span class="setting-item-desc">Khoản 3 Điều 111 BLLĐ: cấp bù ngày làm việc kế tiếp khi Lễ/Tết trùng CN hoặc T7 #2/#4.</span>
+        </div>
+
+        <!-- 3. Phương án Tết Nguyên Đán -->
+        <div class="setting-item">
+          <label class="setting-item-label" for="cfg-tet">Phương án Tết Nguyên Đán (5 ngày)</label>
+          <select id="cfg-tet" class="form-select">
+            <option value="1+4">1 ngày cuối năm + 4 ngày đầu năm (Mặc định)</option>
+            <option value="2+3">2 ngày cuối năm + 3 ngày đầu năm</option>
+          </select>
+        </div>
+
+        <!-- 4. Phương án Quốc khánh -->
+        <div class="setting-item">
+          <label class="setting-item-label" for="cfg-national">Phương án Quốc khánh 02/09 (2 ngày)</label>
+          <select id="cfg-national" class="form-select">
+            <option value="auto">Tự động chọn ngày liền kề tối ưu</option>
+            <option value="before">Cố định 01/09 &amp; 02/09</option>
+            <option value="after">Cố định 02/09 &amp; 03/09</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== THANH 3 TAB & CHÚ GIẢI MÀU SẮC ==================== -->
+    <div class="top-nav-wrap">
+      <nav class="mode-tabs no-print" role="tablist" aria-label="Chế độ xem lịch">
+        <button type="button" id="tab-single" class="mode-tab active" role="tab" aria-selected="true" aria-controls="panel-single">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Xem từng tháng
+        </button>
+        <button type="button" id="tab-range" class="mode-tab" role="tab" aria-selected="false" aria-controls="panel-range">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          Tra cứu khoảng thời gian
+        </button>
+        <button type="button" id="tab-year" class="mode-tab" role="tab" aria-selected="false" aria-controls="panel-year">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          Tổng hợp Lễ/Tết năm
+        </button>
+      </nav>
+
+      <!-- Legend -->
+      <section class="legend-card" aria-label="Chú giải màu sắc">
+        <span class="legend-title">Chú giải:</span>
         <div class="legend-item">
           <span class="legend-swatch swatch-holiday">&#9733;</span>
-          <span>Nghỉ Lễ cố định VN</span>
+          <span>Lễ / Tết chính thức</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch swatch-comp">&#8635;</span>
+          <span>Nghỉ bù Lễ/Tết</span>
         </div>
         <div class="legend-item">
           <span class="legend-swatch swatch-sun"></span>
-          <span>Nghỉ Chủ Nhật (CN)</span>
+          <span>Chủ Nhật (Nghỉ)</span>
         </div>
         <div class="legend-item">
           <span class="legend-swatch swatch-sat-off"></span>
-          <span>Nghỉ Thứ 7 (#2 &amp; #4)</span>
+          <span>Thứ 7 nghỉ (#2 &amp; #4)</span>
         </div>
         <div class="legend-item">
           <span class="legend-swatch swatch-sat-work"></span>
-          <span>Làm Thứ 7 (#1, #3, #5)</span>
+          <span>Thứ 7 làm (#1, #3, #5)</span>
         </div>
         <div class="legend-item">
           <span class="legend-swatch swatch-work"></span>
-          <span>Ngày đi làm (T2–T6)</span>
+          <span>Ngày làm (T2–T6)</span>
         </div>
         <div class="legend-item">
           <span class="legend-swatch swatch-today"></span>
@@ -1953,41 +2343,31 @@
 
     <!-- ==================== TAB 1: XEM TỪNG THÁNG ==================== -->
     <main id="panel-single" role="tabpanel" aria-labelledby="tab-single">
-      <!-- Điều hướng chọn tháng / năm -->
       <section class="card control-card no-print" aria-label="Điều khiển chọn tháng">
-        <div class="single-controls-row">
+        <div class="controls-row">
           <div class="nav-btn-group">
-            <button type="button" id="btn-prev-month" class="btn btn-outline" aria-label="Tháng trước">
-              &lsaquo; Tháng trước
-            </button>
-            <button type="button" id="btn-today-month" class="btn btn-soft">
-              Hôm nay
-            </button>
-            <button type="button" id="btn-next-month" class="btn btn-outline" aria-label="Tháng sau">
-              Tháng sau &rsaquo;
-            </button>
+            <button type="button" id="btn-prev-month" class="btn btn-outline" aria-label="Tháng trước">&lsaquo; Tháng trước</button>
+            <button type="button" id="btn-today-month" class="btn btn-soft">Hôm nay</button>
+            <button type="button" id="btn-next-month" class="btn btn-outline" aria-label="Tháng sau">Tháng sau &rsaquo;</button>
           </div>
 
           <div class="picker-group">
             <label for="single-month-select" class="field-label">Chọn nhanh:</label>
             <select id="single-month-select" class="form-select" aria-label="Chọn tháng"></select>
-            <input type="number" id="single-year-input" class="form-input year-input" min="2026" max="2100" step="1" aria-label="Nhập năm từ 2026 trở đi">
+            <input type="number" id="single-year-input" class="form-input year-input" min="2027" max="2100" step="1" aria-label="Nhập năm từ 2027 trở đi">
           </div>
         </div>
         <div id="single-error-box" class="alert-box hidden" role="alert"></div>
       </section>
 
-      <!-- 5 Thẻ thống kê tháng đang xem (không đếm trùng) -->
+      <!-- 6 Thẻ thống kê tháng (không đếm trùng) -->
       <section id="single-stats-grid" class="stats-grid" aria-label="Thống kê tháng đang xem"></section>
 
-      <!-- Thanh tóm tắt Ngày Lễ trong tháng (tự ẩn nếu tháng không có ngày Lễ) -->
-      <section id="single-holiday-strip" class="holiday-strip hidden" aria-label="Danh sách ngày Lễ trong tháng"></section>
-
       <!-- Lịch tháng chi tiết -->
-      <section class="card calendar-card" aria-label="Bảng lịch tháng">
+      <section class="card calendar-card" aria-label="Lưới lịch tháng">
         <div class="calendar-card-header">
-          <h2 id="single-calendar-title" class="calendar-month-title">Tháng 01 / 2026</h2>
-          <span class="calendar-hint no-print">Bấm vào từng ngày để xem chi tiết &bull; Vuốt trái/phải để đổi tháng</span>
+          <h2 id="single-calendar-title" class="calendar-month-title">Tháng 01 / 2027</h2>
+          <span class="calendar-hint no-print">Bấm vào ngày để xem chi tiết &bull; Phím &larr;/&rarr; hoặc vuốt ngang để đổi tháng</span>
         </div>
 
         <div class="weekday-row" role="row">
@@ -2002,18 +2382,20 @@
 
         <div id="single-calendar-grid" class="days-grid"></div>
       </section>
+
+      <!-- Thanh danh sách Lễ/Tết & Nghỉ bù trong tháng (bên dưới lịch) -->
+      <section id="single-holiday-strip" class="holiday-strip" aria-label="Danh sách Lễ Tết và Nghỉ bù trong tháng"></section>
     </main>
 
     <!-- ==================== TAB 2: TRA CỨU KHOẢNG THỜI GIAN ==================== -->
     <section id="panel-range" class="hidden" role="tabpanel" aria-labelledby="tab-range">
-      <!-- Bộ lọc khoảng thời gian -->
       <div class="card control-card no-print">
         <div class="range-form-grid">
           <div class="range-field-group">
-            <label class="field-label" for="range-start-month">Từ tháng / năm (từ 01/2026):</label>
+            <label class="field-label" for="range-start-month">Từ tháng / năm (từ 01/2027):</label>
             <div class="range-inputs-inline">
               <select id="range-start-month" class="form-select" aria-label="Tháng bắt đầu"></select>
-              <input type="number" id="range-start-year" class="form-input year-input" min="2026" max="2100" step="1" aria-label="Năm bắt đầu">
+              <input type="number" id="range-start-year" class="form-input year-input" min="2027" max="2100" step="1" aria-label="Năm bắt đầu">
             </div>
           </div>
 
@@ -2021,44 +2403,94 @@
             <label class="field-label" for="range-end-month">Đến tháng / năm:</label>
             <div class="range-inputs-inline">
               <select id="range-end-month" class="form-select" aria-label="Tháng kết thúc"></select>
-              <input type="number" id="range-end-year" class="form-input year-input" min="2026" max="2100" step="1" aria-label="Năm kết thúc">
+              <input type="number" id="range-end-year" class="form-input year-input" min="2027" max="2100" step="1" aria-label="Năm kết thúc">
             </div>
           </div>
 
-          <button type="button" id="btn-range-search" class="btn btn-primary">
-            Tra cứu lịch
-          </button>
+          <button type="button" id="btn-range-search" class="btn btn-primary">Tra cứu lịch</button>
         </div>
 
-        <!-- Các nút chọn nhanh -->
         <div class="quick-presets-row">
           <span class="field-label">Chọn nhanh:</span>
           <button type="button" class="btn btn-chip" data-preset="next3">3 tháng tới</button>
           <button type="button" class="btn btn-chip" data-preset="next6">6 tháng tới</button>
-          <button type="button" class="btn btn-chip" data-preset="year2026">Cả năm 2026</button>
-          <button type="button" class="btn btn-chip" id="btn-preset-current-year" data-preset="currentYear">Cả năm hiện tại</button>
+          <button type="button" class="btn btn-chip" data-preset="year2027">Cả năm 2027</button>
+          <button type="button" class="btn btn-chip" data-preset="year2028">Cả năm 2028</button>
+          <button type="button" class="btn btn-chip" data-preset="year2029">Cả năm 2029</button>
         </div>
 
         <div id="range-error-box" class="alert-box hidden" role="alert"></div>
       </div>
 
-      <!-- Thống kê tổng hợp toàn khoảng thời gian -->
-      <div id="range-summary-section">
-        <div class="range-summary-header">
-          <h2 id="range-summary-title" class="range-summary-title">Tổng hợp khoảng thời gian</h2>
-          <span class="calendar-hint no-print">Bấm vào ngày trên bất kỳ lịch nào để xem chi tiết</span>
-        </div>
-        <div id="range-summary-grid" class="stats-grid"></div>
-        <!-- Danh sách toàn bộ Ngày Lễ cố định trong khoảng tra cứu -->
-        <div id="range-holiday-strip" class="holiday-strip"></div>
+      <div class="section-heading-row">
+        <h2 id="range-summary-title" class="section-heading-title">Tổng hợp khoảng thời gian</h2>
+        <span class="calendar-hint no-print">Bấm vào ngày trên bất kỳ lịch nào để xem chi tiết</span>
       </div>
 
-      <!-- Lưới các lịch tháng chi tiết -->
+      <!-- 6 Thẻ tổng hợp toàn khoảng -->
+      <div id="range-summary-grid" class="stats-grid"></div>
+
+      <!-- Danh sách toàn bộ Lễ/Tết & Nghỉ bù trong khoảng -->
+      <div id="range-holiday-strip" class="holiday-strip"></div>
+
+      <!-- Lưới lịch mini từng tháng -->
       <div id="range-calendars-grid" class="range-calendars-grid"></div>
     </section>
 
+    <!-- ==================== TAB 3: TỔNG HỢP LỄ / TẾT NĂM ==================== -->
+    <section id="panel-year" class="hidden" role="tabpanel" aria-labelledby="tab-year">
+      <div class="card control-card no-print">
+        <div class="controls-row">
+          <div class="nav-btn-group">
+            <button type="button" id="btn-prev-year" class="btn btn-outline" aria-label="Năm trước">&lsaquo; Năm trước</button>
+            <input type="number" id="summary-year-input" class="form-input year-input" min="2027" max="2100" step="1" aria-label="Nhập năm cần tổng hợp">
+            <button type="button" id="btn-next-year" class="btn btn-outline" aria-label="Năm sau">Năm sau &rsaquo;</button>
+          </div>
+
+          <div class="picker-group">
+            <span class="field-label">Chọn nhanh năm:</span>
+            <button type="button" class="btn btn-chip" data-year-quick="2027">2027</button>
+            <button type="button" class="btn btn-chip" data-year-quick="2028">2028</button>
+            <button type="button" class="btn btn-chip" data-year-quick="2029">2029</button>
+            <button type="button" class="btn btn-chip" data-year-quick="2030">2030</button>
+          </div>
+        </div>
+        <div id="year-error-box" class="alert-box hidden" role="alert"></div>
+      </div>
+
+      <!-- 5 Thẻ tổng quan năm -->
+      <section id="year-overview-grid" class="stats-grid stats-5" aria-label="Tổng quan ngày nghỉ cả năm"></section>
+
+      <!-- Bảng 6 kỳ nghỉ Lễ/Tết trong năm -->
+      <section class="card year-table-card" aria-label="Bảng tổng hợp 6 kỳ nghỉ Lễ Tết trong năm">
+        <div class="section-heading-row">
+          <h2 id="year-table-title" class="section-heading-title">Bảng tổng hợp 6 kỳ nghỉ Lễ, Tết năm 2027</h2>
+          <span class="calendar-hint no-print">Nhấn "Xem trên lịch" để chuyển nhanh tới tháng tương ứng</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="holiday-year-table">
+            <thead>
+              <tr>
+                <th style="width: 22%;">Kỳ nghỉ Lễ / Tết</th>
+                <th style="width: 31%;">Thời gian chính thức (Dương &amp; Âm lịch)</th>
+                <th style="width: 20%;">Ngày nghỉ bù</th>
+                <th style="width: 17%;">Chuỗi nghỉ liên tiếp</th>
+                <th style="width: 10%;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="year-holidays-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="year-table-footnote">
+          <strong>Ghi chú tính chuỗi ngày nghỉ liên tiếp:</strong> Hệ thống tự động cộng dồn tất cả ngày nghỉ liền kề trước và sau kỳ Lễ/Tết bao gồm Chủ Nhật, Thứ 7 nghỉ (#2 &amp; #4), các ngày Lễ/Tết khác liền sát nhau (như 30/04 và 01/05) và ngày Nghỉ bù (nếu đang bật). Các ngày Thứ 7 đi làm (#1, #3, #5) không làm nối chuỗi trừ khi trùng Lễ/Tết hoặc được gán làm ngày nghỉ bù.
+        </div>
+      </section>
+    </section>
+
     <footer class="app-footer">
-      Chạy hoàn toàn ngoại tuyến (Pure HTML/CSS/JS) &bull; Thuật toán Âm - Dương lịch Việt Nam chuẩn múi giờ UTC+7.
+      Ứng dụng chạy 100% ngoại tuyến (HTML/CSS/JS thuần) &bull; Thuật toán Âm - Dương lịch Việt Nam UTC+7 (Hồ Ngọc Đức) &bull; Trọn bộ 11 ngày Lễ, Tết theo Điều 112 &amp; Nghỉ bù theo Khoản 3 Điều 111 Bộ luật Lao động 2019.
     </footer>
   </div>
 
@@ -2085,16 +2517,15 @@
 
       /* ========================================================================
          1. THUẬT TOÁN THIÊN VĂN ÂM - DƯƠNG LỊCH VIỆT NAM (HỒ NGỌC ĐỨC - UTC+7)
-            Tính chuẩn xác ngày Âm lịch & Giỗ Tổ Hùng Vương 10/03 Âm lịch
-            cho mọi năm từ 2026 trở đi mà không cần bảng tra cứu thủ công.
+            Bao gồm đầy đủ: jdFromDate, jdToDate, getNewMoonDay, getSunLongitude,
+            getLunarMonth11, getLeapMonthOffset, convertSolar2Lunar.
          ======================================================================== */
       const PI = Math.PI;
-      const VN_TIMEZONE = 7; // Múi giờ Việt Nam UTC+7
+      const VN_TIMEZONE = 7;
 
       const CAN_NAMES = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'];
       const CHI_NAMES = ['Thân', 'Dậu', 'Tuất', 'Hợi', 'Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'];
 
-      /** Lấy phần nguyên dưới (tương đương hàm INT trong thuật toán Hồ Ngọc Đức) */
       function INT(d) {
         return Math.floor(d);
       }
@@ -2111,9 +2542,29 @@
         return jd;
       }
 
-      /** Tính thời điểm Sóc (New Moon) thứ k kể từ ngày 01/01/1900 (theo Jean Meeus) */
+      /** Đổi số ngày Julius (jd) về ngày Dương lịch [dd, mm, yy] */
+      function jdToDate(jd) {
+        let a, b, c;
+        if (jd > 2299160) {
+          a = jd + 32044;
+          b = INT((4 * a + 3) / 146097);
+          c = a - INT((b * 146097) / 4);
+        } else {
+          b = 0;
+          c = jd + 32082;
+        }
+        const d = INT((4 * c + 3) / 1461);
+        const e = c - INT((1461 * d) / 4);
+        const m = INT((5 * e + 2) / 153);
+        const day = e - INT((153 * m + 2) / 5) + 1;
+        const month = m + 3 - 12 * INT(m / 10);
+        const year = b * 100 + d - 4800 + INT(m / 10);
+        return [day, month, year];
+      }
+
+      /** Tính thời điểm Sóc thứ k kể từ 01/01/1900 (theo thuật toán Jean Meeus) */
       function NewMoon(k) {
-        const T = k / 1236.85; // Thế kỷ Julius tính từ 1900-01-0.5
+        const T = k / 1236.85;
         const T2 = T * T;
         const T3 = T2 * T;
         const dr = PI / 180;
@@ -2143,7 +2594,7 @@
         return INT(NewMoon(k) + 0.5 + timeZone / 24);
       }
 
-      /** Tính kinh độ Mặt Trời (radian, chuẩn hóa [0, 2*PI)) tại thời điểm jdn */
+      /** Tính kinh độ Mặt Trời (radian) tại thời điểm jdn */
       function SunLongitude(jdn) {
         const T = (jdn - 2451545.0) / 36525;
         const T2 = T * T;
@@ -2157,12 +2608,12 @@
         return L;
       }
 
-      /** Xác định cung kinh độ Mặt Trời (0..11) lúc 00:00 địa phương của ngày dayNumber */
+      /** Xác định cung kinh độ Mặt Trời (0..11) lúc 00:00 địa phương */
       function getSunLongitude(dayNumber, timeZone) {
         return INT((SunLongitude(dayNumber - 0.5 - timeZone / 24) / PI) * 6);
       }
 
-      /** Tìm ngày bắt đầu tháng 11 Âm lịch (tháng chứa Đông Chí) của năm yy */
+      /** Tìm ngày bắt đầu tháng 11 Âm lịch (chứa Đông Chí) của năm yy */
       function getLunarMonth11(yy, timeZone) {
         const off = jdFromDate(31, 12, yy) - 2415021;
         const k = INT(off / 29.530588853);
@@ -2188,30 +2639,31 @@
         return i - 1;
       }
 
-      /** Chuyển đổi ngày Dương lịch -> [ngày Âm, tháng Âm, năm Âm, cờ tháng nhuận (0/1)] */
+      /** Chuyển ngày Dương lịch -> [lunarDay, lunarMonth, lunarYear, lunarLeap] (mặc định UTC+7) */
       function convertSolar2Lunar(dd, mm, yy, timeZone) {
+        const tz = typeof timeZone === 'number' ? timeZone : VN_TIMEZONE;
         const dayNumber = jdFromDate(dd, mm, yy);
         const k = INT((dayNumber - 2415021.076998695) / 29.530588853);
-        let monthStart = getNewMoonDay(k + 1, timeZone);
+        let monthStart = getNewMoonDay(k + 1, tz);
         if (monthStart > dayNumber) {
-          monthStart = getNewMoonDay(k, timeZone);
+          monthStart = getNewMoonDay(k, tz);
         }
-        let a11 = getLunarMonth11(yy, timeZone);
+        let a11 = getLunarMonth11(yy, tz);
         let b11 = a11;
         let lunarYear;
         if (a11 >= monthStart) {
           lunarYear = yy;
-          a11 = getLunarMonth11(yy - 1, timeZone);
+          a11 = getLunarMonth11(yy - 1, tz);
         } else {
           lunarYear = yy + 1;
-          b11 = getLunarMonth11(yy + 1, timeZone);
+          b11 = getLunarMonth11(yy + 1, tz);
         }
         const lunarDay = dayNumber - monthStart + 1;
         const diff = INT((monthStart - a11) / 29);
         let lunarLeap = 0;
         let lunarMonth = diff + 11;
         if (b11 - a11 > 365) {
-          const leapMonthDiff = getLeapMonthOffset(a11, timeZone);
+          const leapMonthDiff = getLeapMonthOffset(a11, tz);
           if (diff >= leapMonthDiff) {
             lunarMonth = diff + 10;
             if (diff === leapMonthDiff) {
@@ -2228,17 +2680,18 @@
         return [lunarDay, lunarMonth, lunarYear, lunarLeap];
       }
 
-      /** Lấy tên Can Chi cho năm Âm lịch (vd: 2026 -> "Bính Ngọ") */
-      function getCanChiYear(lunarYear) {
-        return CAN_NAMES[lunarYear % 10] + ' ' + CHI_NAMES[lunarYear % 12];
+      /** Tính tên Can Chi của một năm (VD: 2027 -> "Đinh Mùi") */
+      function getCanChiYear(year) {
+        return CAN_NAMES[year % 10] + ' ' + CHI_NAMES[year % 12];
       }
 
       /* ========================================================================
-         2. HẰNG SỐ & TRẠNG THÁI ỨNG DỤNG
+         2. HẰNG SỐ, CẤU HÌNH (LOCALSTORAGE) & TRẠNG THÁI ỨNG DỤNG
          ======================================================================== */
-      const MIN_YEAR = 2026;
+      const MIN_YEAR = 2027;
       const MAX_YEAR = 2100;
       const MAX_RANGE_MONTHS = 36;
+      const STORAGE_KEY = 'lich_nghi_vn_2027_config_v1';
 
       const WEEKDAY_NAMES_VI = [
         'Chủ Nhật',
@@ -2250,7 +2703,8 @@
         'Thứ Bảy'
       ];
 
-      // Ngày hiện tại theo đồng hồ máy tính
+      const WEEKDAY_SHORT_VI = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+
       const systemNow = new Date();
       const TODAY = {
         year: systemNow.getFullYear(),
@@ -2258,40 +2712,85 @@
         day: systemNow.getDate()
       };
 
-      // Mốc tháng mặc định: tháng hiện tại nếu >= 2026, ngược lại là Tháng 01/2026
+      // Nếu ngày hệ thống >= 01/01/2027 thì mở tháng hiện tại, ngược lại mở 01/2027
       const DEFAULT_VIEW = TODAY.year < MIN_YEAR
         ? { year: MIN_YEAR, month: 1 }
-        : { year: TODAY.year, month: TODAY.month };
+        : { year: Math.min(TODAY.year, MAX_YEAR), month: TODAY.month };
+
+      const DEFAULT_CONFIG = {
+        showLunar: true,
+        autoCompensatory: true,
+        tetOption: '1+4',        // '1+4' | '2+3'
+        nationalDayOption: 'auto' // 'auto' | 'before' | 'after'
+      };
+
+      function loadConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return Object.assign({}, DEFAULT_CONFIG);
+          const parsed = JSON.parse(raw);
+          return {
+            showLunar: typeof parsed.showLunar === 'boolean' ? parsed.showLunar : DEFAULT_CONFIG.showLunar,
+            autoCompensatory: typeof parsed.autoCompensatory === 'boolean' ? parsed.autoCompensatory : DEFAULT_CONFIG.autoCompensatory,
+            tetOption: (parsed.tetOption === '1+4' || parsed.tetOption === '2+3') ? parsed.tetOption : DEFAULT_CONFIG.tetOption,
+            nationalDayOption: (parsed.nationalDayOption === 'auto' || parsed.nationalDayOption === 'before' || parsed.nationalDayOption === 'after')
+              ? parsed.nationalDayOption
+              : DEFAULT_CONFIG.nationalDayOption
+          };
+        } catch (err) {
+          return Object.assign({}, DEFAULT_CONFIG);
+        }
+      }
+
+      function saveConfig(cfg) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+        } catch (err) {
+          // Bỏ qua nếu trình duyệt chặn localStorage
+        }
+      }
 
       const state = {
-        activeTab: 'single',
-        showLunar: true,
+        activeTab: 'single', // 'single' | 'range' | 'year'
+        settingsOpen: true,
+        config: loadConfig(),
         singleYear: DEFAULT_VIEW.year,
         singleMonth: DEFAULT_VIEW.month,
         rangeStartYear: DEFAULT_VIEW.year,
         rangeStartMonth: DEFAULT_VIEW.month,
         rangeEndYear: DEFAULT_VIEW.year,
         rangeEndMonth: DEFAULT_VIEW.month,
-        activePreset: 'next3'
+        activePreset: 'next3',
+        summaryYear: DEFAULT_VIEW.year
       };
 
       const initialRangeEnd = addMonths(DEFAULT_VIEW.year, DEFAULT_VIEW.month, 2);
       state.rangeEndYear = initialRangeEnd.year;
       state.rangeEndMonth = initialRangeEnd.month;
 
-      /* ========================================================================
-         3. HÀM TIỆN ÍCH NGÀY THÁNG, NGÀY LỄ CỐ ĐỊNH VN & THỐNG KÊ KHÔNG ĐẾM TRÙNG
-         ======================================================================== */
+      // Bộ nhớ đệm kết quả tính Lễ/Tết & Nghỉ bù theo năm + cấu hình
+      const yearScheduleCache = new Map();
 
+      /* ========================================================================
+         3. HÀM TIỆN ÍCH NGÀY THÁNG & QUY TẮC CUỐI TUẦN
+         ======================================================================== */
       function pad2(num) {
         return String(num).padStart(2, '0');
       }
 
+      function formatDateVN(day, month, year) {
+        return pad2(day) + '/' + pad2(month) + '/' + year;
+      }
+
+      function formatShortVN(day, month) {
+        return pad2(day) + '/' + pad2(month);
+      }
+
       function addMonths(year, month, delta) {
-        const totalMonths = year * 12 + (month - 1) + delta;
+        const total = year * 12 + (month - 1) + delta;
         return {
-          year: Math.floor(totalMonths / 12),
-          month: (totalMonths % 12) + 1
+          year: Math.floor(total / 12),
+          month: (total % 12) + 1
         };
       }
 
@@ -2300,157 +2799,384 @@
       }
 
       function isSameAsToday(year, month, day) {
-        return year === TODAY.year && month === TODAY.month && day === TODAY.day;
+        return TODAY.year >= MIN_YEAR && year === TODAY.year && month === TODAY.month && day === TODAY.day;
       }
 
       /**
-       * Xác định các Ngày Lễ cố định của Việt Nam ứng với một ngày (Dương + Âm):
-       * 1) Tết Dương lịch: 01/01 Dương lịch
-       * 2) Giỗ Tổ Hùng Vương: 10/03 Âm lịch (không tính tháng nhuận)
-       * 3) Ngày Giải phóng miền Nam: 30/04 Dương lịch
-       * 4) Ngày Quốc tế Lao động: 01/05 Dương lịch
-       * 5) Ngày Quốc khánh: 02/09 Dương lịch
+       * Xác định quy tắc cuối tuần cho bất kỳ ngày Dương lịch nào:
+       * - Chủ Nhật: Nghỉ
+       * - Thứ 7 #2 & #4 trong tháng: Nghỉ
+       * - Thứ 7 #1, #3, #5 trong tháng: Đi làm
        */
-      function getFixedVietnamHolidays(solarDay, solarMonth, lunarDay, lunarMonth, lunarLeap) {
-        const list = [];
+      function getWeekendRule(year, month, day) {
+        const dow = new Date(year, month - 1, day).getDay(); // 0=CN..6=T7
+        const occurrence = Math.ceil(day / 7);
+        const isSunday = dow === 0;
+        const isSaturday = dow === 6;
+        const isSatOff = isSaturday && (occurrence === 2 || occurrence === 4);
+        const isSatWork = isSaturday && !isSatOff;
+        return {
+          dow: dow,
+          weekdayName: WEEKDAY_NAMES_VI[dow],
+          weekdayShort: WEEKDAY_SHORT_VI[dow],
+          occurrence: (isSunday || isSaturday) ? occurrence : null,
+          isSunday: isSunday,
+          isSaturday: isSaturday,
+          isSatOff: isSatOff,
+          isSatWork: isSatWork,
+          isWeeklyOff: isSunday || isSatOff
+        };
+      }
 
-        if (solarDay === 1 && solarMonth === 1) {
-          list.push({
-            id: 'tet-dl',
-            name: 'Tết Dương lịch',
-            shortLabel: 'Tết DL',
-            miniLabel: 'Tết DL',
-            basis: '01/01 Dương lịch'
-          });
-        }
-        if (lunarDay === 10 && lunarMonth === 3 && lunarLeap === 0) {
-          list.push({
-            id: 'gio-to',
-            name: 'Giỗ Tổ Hùng Vương',
-            shortLabel: 'Giỗ Tổ 10/3',
-            miniLabel: 'Giỗ Tổ',
-            basis: '10/03 Âm lịch (không nhuận)'
-          });
-        }
-        if (solarDay === 30 && solarMonth === 4) {
-          list.push({
-            id: 'le-30-4',
-            name: 'Ngày Giải phóng miền Nam, thống nhất đất nước',
-            shortLabel: 'Lễ 30/4',
-            miniLabel: 'Lễ 30/4',
-            basis: '30/04 Dương lịch'
-          });
-        }
-        if (solarDay === 1 && solarMonth === 5) {
-          list.push({
-            id: 'le-1-5',
-            name: 'Ngày Quốc tế Lao động',
-            shortLabel: 'Lễ 1/5',
-            miniLabel: 'Lễ 1/5',
-            basis: '01/05 Dương lịch'
-          });
-        }
-        if (solarDay === 2 && solarMonth === 9) {
-          list.push({
-            id: 'quoc-khanh',
-            name: 'Ngày Quốc khánh nước CHXHCN Việt Nam',
-            shortLabel: 'Quốc khánh',
-            miniLabel: 'Lễ 2/9',
-            basis: '02/09 Dương lịch'
-          });
-        }
+      /** Trả về thông tin Âm lịch đầy đủ & cách hiển thị gọn cho 1 ngày Dương lịch */
+      function getLunarInfo(day, month, year) {
+        const arr = convertSolar2Lunar(day, month, year, VN_TIMEZONE);
+        const lDay = arr[0];
+        const lMonth = arr[1];
+        const lYear = arr[2];
+        const lLeap = arr[3];
+        const leapSuffix = lLeap ? '(N)' : '';
+        const fullShort = lDay + '/' + lMonth + leapSuffix;
+        // Trên ô lịch: ngày 1 âm, ngày 15 âm, hoặc ngày 1 dương ghi kèm tháng (có (N) nếu nhuận)
+        const cellText = (lDay === 1 || lDay === 15 || day === 1)
+          ? fullShort
+          : String(lDay) + (lLeap ? '(N)' : '');
+        const fullText =
+          pad2(lDay) + '/' + pad2(lMonth) + (lLeap ? ' (nhuận)' : '') +
+          '/' + lYear + ' Âm lịch (năm ' + getCanChiYear(lYear) + ')';
+        return {
+          day: lDay,
+          month: lMonth,
+          year: lYear,
+          leap: lLeap,
+          cellText: cellText,
+          fullShort: fullShort,
+          fullText: fullText,
+          isSpecial: lDay === 1 || lDay === 15
+        };
+      }
 
-        return list;
+      /* ========================================================================
+         4. TÍNH ĐẦY ĐỦ 11 NGÀY LỄ/TẾT VN (ĐIỀU 112 BLLĐ 2019) & NGHỈ BÙ (ĐIỀU 111)
+         ======================================================================== */
+
+      /** Tìm số ngày Julius của Mùng 1 Tết Nguyên Đán (1/1 Âm lịch, không nhuận) năm Dương lịch Y */
+      function findTetMung1Jd(year) {
+        const startJd = jdFromDate(18, 1, year);
+        const endJd = jdFromDate(26, 2, year);
+        for (let jd = startJd; jd <= endJd; jd++) {
+          const [d, m, y] = jdToDate(jd);
+          const [ld, lm, ly, lleap] = convertSolar2Lunar(d, m, y, VN_TIMEZONE);
+          if (ld === 1 && lm === 1 && lleap === 0) {
+            return jd;
+          }
+        }
+        return jdFromDate(1, 2, year); // Fallback an toàn
+      }
+
+      /** Tìm số ngày Julius của Giỗ Tổ Hùng Vương (10/03 Âm lịch, không nhuận) năm Dương lịch Y */
+      function findGioToJd(year) {
+        const startJd = jdFromDate(20, 3, year);
+        const endJd = jdFromDate(20, 5, year);
+        for (let jd = startJd; jd <= endJd; jd++) {
+          const [d, m, y] = jdToDate(jd);
+          const [ld, lm, ly, lleap] = convertSolar2Lunar(d, m, y, VN_TIMEZONE);
+          if (ld === 10 && lm === 3 && lleap === 0) {
+            return jd;
+          }
+        }
+        return jdFromDate(15, 4, year); // Fallback an toàn
+      }
+
+      /** Chọn ngày liền kề Quốc khánh 02/09 theo cấu hình */
+      function getNationalDayAdjacentDay(year, option) {
+        if (option === 'before') return 1;
+        if (option === 'after') return 3;
+        // 'auto': T2->3/9; T3->1/9; T4->1/9; T5->3/9; T6->1/9; T7->1/9; CN->3/9
+        const dow = new Date(year, 8, 2).getDay(); // 0=CN,1=T2,2=T3,3=T4,4=T5,5=T6,6=T7
+        if (dow === 1 || dow === 4 || dow === 0) {
+          return 3;
+        }
+        return 1;
       }
 
       /**
-       * Xây dựng dữ liệu đầy đủ cho một tháng (Tuần bắt đầu từ Thứ 2 -> Chủ Nhật)
-       * Đảm bảo:
-       * - Tính Âm lịch chính xác cho từng ngày
-       * - Đánh dấu Chủ Nhật, T7 #2 & #4 nghỉ, T7 #1/#3/#5 làm, và 5 Ngày Lễ cố định VN
-       * - Xử lý trùng lặp Lễ với cuối tuần rõ ràng
-       * - Thống kê Tổng ngày nghỉ thực tế = số ngày duy nhất (KHÔNG đếm trùng)
+       * Tạo và cache toàn bộ lịch Lễ/Tết chính thức (11 ngày) & Nghỉ bù của 1 năm
        */
+      function getYearHolidaySchedule(year, config) {
+        const cfg = config || state.config;
+        const cacheKey = year + '|' + cfg.tetOption + '|' + cfg.nationalDayOption + '|' + (cfg.autoCompensatory ? '1' : '0');
+        if (yearScheduleCache.has(cacheKey)) {
+          return yearScheduleCache.get(cacheKey);
+        }
+
+        const canChi = getCanChiYear(year);
+        const officialEvents = [];
+
+        function pushEvent(periodId, periodTitle, jd, name, shortLabel, miniLabel, basis) {
+          const [d, m, y] = jdToDate(jd);
+          const wk = getWeekendRule(y, m, d);
+          const lunar = getLunarInfo(d, m, y);
+          officialEvents.push({
+            periodId: periodId,
+            periodTitle: periodTitle,
+            jd: jd,
+            day: d,
+            month: m,
+            year: y,
+            formattedDate: formatDateVN(d, m, y),
+            shortDate: formatShortVN(d, m),
+            weekdayName: wk.weekdayName,
+            weekdayShort: wk.weekdayShort,
+            weekendRule: wk,
+            lunar: lunar,
+            name: name,
+            shortLabel: shortLabel,
+            miniLabel: miniLabel,
+            basis: basis,
+            compEvent: null
+          });
+        }
+
+        // 1) Tết Dương lịch (1 ngày: 01/01)
+        pushEvent(
+          'tet-dl',
+          'Tết Dương lịch',
+          jdFromDate(1, 1, year),
+          'Tết Dương lịch',
+          'Tết Dương lịch',
+          'Tết DL',
+          '01/01 Dương lịch'
+        );
+
+        // 2) Tết Nguyên Đán (5 ngày liên tiếp theo Âm lịch)
+        const tet1Jd = findTetMung1Jd(year);
+        const tetOffsets = cfg.tetOption === '2+3' ? [-2, -1, 0, 1, 2] : [-1, 0, 1, 2, 3];
+        tetOffsets.forEach(function (off) {
+          const jd = tet1Jd + off;
+          const [d, m, y] = jdToDate(jd);
+          const lInfo = getLunarInfo(d, m, y);
+          let name, shortLabel, miniLabel, basis;
+          if (off === -2) {
+            name = 'Cận Tất niên (' + lInfo.day + '/12 ÂL)';
+            shortLabel = 'Tết (' + lInfo.day + '/12 ÂL)';
+            miniLabel = lInfo.day + ' Tết';
+            basis = lInfo.day + '/12 Âm lịch (áp Tết)';
+          } else if (off === -1) {
+            name = 'Tất niên (' + lInfo.day + '/12 ÂL)';
+            shortLabel = 'Tất niên (' + lInfo.day + '/12)';
+            miniLabel = 'Tất niên';
+            basis = lInfo.day + '/12 Âm lịch (cuối năm)';
+          } else if (off === 0) {
+            name = 'Mùng 1 Tết ' + canChi;
+            shortLabel = 'Mùng 1 Tết';
+            miniLabel = 'M1 Tết';
+            basis = '01/01 Âm lịch (Tết Nguyên Đán ' + canChi + ')';
+          } else {
+            const mung = off + 1;
+            name = 'Mùng ' + mung + ' Tết ' + canChi;
+            shortLabel = 'Mùng ' + mung + ' Tết';
+            miniLabel = 'M' + mung + ' Tết';
+            basis = pad2(mung) + '/01 Âm lịch (Tết Nguyên Đán)';
+          }
+          pushEvent('tet-nd', 'Tết Nguyên Đán ' + canChi, jd, name, shortLabel, miniLabel, basis);
+        });
+
+        // 3) Giỗ Tổ Hùng Vương (1 ngày: 10/03 Âm lịch không nhuận)
+        const gioToJd = findGioToJd(year);
+        pushEvent(
+          'gio-to',
+          'Giỗ Tổ Hùng Vương',
+          gioToJd,
+          'Giỗ Tổ Hùng Vương',
+          'Giỗ Tổ 10/3',
+          'Giỗ Tổ',
+          '10/03 Âm lịch (không nhuận)'
+        );
+
+        // 4) Ngày Chiến thắng (1 ngày: 30/04)
+        pushEvent(
+          'le-30-4',
+          'Ngày Chiến thắng (30/04)',
+          jdFromDate(30, 4, year),
+          'Ngày Chiến thắng 30/04',
+          'Chiến thắng 30/4',
+          'Lễ 30/4',
+          '30/04 Dương lịch'
+        );
+
+        // 5) Ngày Quốc tế Lao động (1 ngày: 01/05)
+        pushEvent(
+          'le-1-5',
+          'Ngày Quốc tế Lao động (01/05)',
+          jdFromDate(1, 5, year),
+          'Ngày Quốc tế Lao động 01/05',
+          'Lao động 1/5',
+          'Lễ 1/5',
+          '01/05 Dương lịch'
+        );
+
+        // 6) Ngày Quốc khánh (2 ngày: 02/09 + ngày liền kề 01/09 hoặc 03/09)
+        const adjDay = getNationalDayAdjacentDay(year, cfg.nationalDayOption);
+        const natDays = adjDay === 1 ? [1, 2] : [2, 3];
+        natDays.forEach(function (d) {
+          const isMain = d === 2;
+          pushEvent(
+            'quoc-khanh',
+            'Ngày Quốc khánh (02/09)',
+            jdFromDate(d, 9, year),
+            isMain ? 'Ngày Quốc khánh 02/09' : 'Nghỉ lễ Quốc khánh (' + pad2(d) + '/09)',
+            isMain ? 'Quốc khánh 2/9' : 'Lễ QK ' + d + '/9',
+            isMain ? 'Lễ 2/9' : 'Lễ ' + d + '/9',
+            isMain ? '02/09 Dương lịch' : pad2(d) + '/09 Dương lịch (ngày liền kề Quốc khánh)'
+          );
+        });
+
+        // Sắp xếp toàn bộ sự kiện chính thức theo thứ tự thời gian (jd tăng dần)
+        officialEvents.sort(function (a, b) {
+          return a.jd - b.jd;
+        });
+
+        // Bản đồ tra cứu nhanh theo jd (mỗi ngày có thể chứa >= 1 sự kiện nếu Giỗ Tổ trùng 30/4 hoặc 1/5)
+        const holidayMap = new Map();
+        officialEvents.forEach(function (ev) {
+          if (!holidayMap.has(ev.jd)) {
+            holidayMap.set(ev.jd, []);
+          }
+          holidayMap.get(ev.jd).push(ev);
+        });
+
+        // Tự động tính Ngày Nghỉ Bù theo Khoản 3 Điều 111 BLLĐ
+        const compEvents = [];
+        const compMap = new Map();
+
+        if (cfg.autoCompensatory) {
+          officialEvents.forEach(function (ev) {
+            // Chỉ sinh nghỉ bù nếu ngày Lễ/Tết trùng Chủ Nhật HOẶC Thứ 7 nghỉ (#2, #4)
+            // Nếu trùng Thứ 7 đi làm (#1, #3, #5) -> KHÔNG sinh nghỉ bù
+            if (!ev.weekendRule.isWeeklyOff) return;
+
+            let nextJd = ev.jd + 1;
+            let guard = 0;
+            while (guard < 30) {
+              guard++;
+              const [nd, nm, ny] = jdToDate(nextJd);
+              const nWk = getWeekendRule(ny, nm, nd);
+              const occupiedByHoliday = holidayMap.has(nextJd);
+              const occupiedByComp = compMap.has(nextJd);
+              if (!occupiedByHoliday && !occupiedByComp && !nWk.isWeeklyOff) {
+                const nLunar = getLunarInfo(nd, nm, ny);
+                const overlapReason = ev.weekendRule.isSunday
+                  ? 'Chủ Nhật'
+                  : 'Thứ 7 nghỉ (T7 #' + ev.weekendRule.occurrence + ')';
+
+                const compObj = {
+                  periodId: ev.periodId,
+                  periodTitle: ev.periodTitle,
+                  jd: nextJd,
+                  day: nd,
+                  month: nm,
+                  year: ny,
+                  formattedDate: formatDateVN(nd, nm, ny),
+                  shortDate: formatShortVN(nd, nm),
+                  weekdayName: nWk.weekdayName,
+                  weekdayShort: nWk.weekdayShort,
+                  weekendRule: nWk,
+                  lunar: nLunar,
+                  forHolidayName: ev.name,
+                  forHolidayShort: ev.shortLabel,
+                  origDateStr: ev.formattedDate,
+                  origShortDate: ev.shortDate,
+                  origWeekdayName: ev.weekdayName,
+                  origOverlapReason: overlapReason,
+                  fullLabel: 'Nghỉ bù cho ' + ev.name + ' (' + ev.shortDate + ')',
+                  shortLabel: 'Nghỉ bù ' + ev.shortDate,
+                  miniLabel: 'Nghỉ bù'
+                };
+                compMap.set(nextJd, compObj);
+                compEvents.push(compObj);
+                ev.compEvent = compObj;
+                break;
+              }
+              nextJd++;
+            }
+          });
+        }
+
+        const schedule = {
+          year: year,
+          canChi: canChi,
+          officialEvents: officialEvents,
+          compEvents: compEvents,
+          holidayMap: holidayMap,
+          compMap: compMap
+        };
+
+        yearScheduleCache.set(cacheKey, schedule);
+        return schedule;
+      }
+
+      /** Kiểm tra 1 ngày bất kỳ (theo jd) có phải là ngày NGHỈ hay không (dùng để tính chuỗi liên tiếp) */
+      function isJdOffDay(jd, cfg) {
+        const [d, m, y] = jdToDate(jd);
+        const wk = getWeekendRule(y, m, d);
+        if (wk.isWeeklyOff) return true;
+        // Nếu năm >= 2026 (để bao phủ cả cuối tháng 12 năm Y-1 nếu kiểm tra biên)
+        if (y >= 2026) {
+          const sched = getYearHolidaySchedule(y, cfg);
+          if (sched.holidayMap.has(jd) || sched.compMap.has(jd)) return true;
+        }
+        return false;
+      }
+
+      /* ========================================================================
+         5. XÂY DỰNG DỮ LIỆU THÁNG & DỮ LIỆU TỔNG HỢP NĂM (KHÔNG ĐẾM TRÙNG)
+         ======================================================================== */
       function buildMonthData(year, month) {
+        const schedule = getYearHolidaySchedule(year, state.config);
         const daysInMonth = new Date(year, month, 0).getDate();
-        const firstDayOfWeek = new Date(year, month - 1, 1).getDay();
-        const leadingBlanks = (firstDayOfWeek + 6) % 7; // T2=0 .. CN=6
-        const totalGridCells = leadingBlanks + daysInMonth;
-        const trailingBlanks = (7 - (totalGridCells % 7)) % 7;
+        const firstDow = new Date(year, month - 1, 1).getDay();
+        const leadingBlanks = (firstDow + 6) % 7; // T2=0 .. CN=6
+        const trailingBlanks = (7 - ((leadingBlanks + daysInMonth) % 7)) % 7;
 
         const days = [];
+        const specialDaysInMonth = []; // Gồm Lễ/Tết & Nghỉ bù
         const sundayDates = [];
-        const offSaturdayDates = [];
-        const actualWorkSaturdayDates = [];
-        const holidaysInMonth = [];
+        const satOffDates = [];
+        const actualWorkSatDates = [];
 
-        let sundayCount = 0;
-        let saturdayCount = 0;
-        let holidayDaysCount = 0;
-        let holidayOverlapWeekendOffCount = 0;
+        let holidayDayCount = 0;
+        let compDayCount = 0;
+        let holidayOverlapWeekendCount = 0;
         let holidayReplaceSatWorkCount = 0;
         let totalOffUnique = 0;
         let totalWorkUnique = 0;
 
         for (let d = 1; d <= daysInMonth; d++) {
-          const dateObj = new Date(year, month - 1, d);
-          const dow = dateObj.getDay(); // 0=CN, 1=T2 ... 6=T7
-          const weekdayName = WEEKDAY_NAMES_VI[dow];
-          const formattedDate = pad2(d) + '/' + pad2(month) + '/' + year;
-          const shortDate = pad2(d) + '/' + pad2(month);
+          const jd = jdFromDate(d, month, year);
+          const wk = getWeekendRule(year, month, d);
+          const lunar = getLunarInfo(d, month, year);
+          const formattedDate = formatDateVN(d, month, year);
+          const shortDate = formatShortVN(d, month);
           const isToday = isSameAsToday(year, month, d);
           const weekIndexInMonth = Math.floor((leadingBlanks + d - 1) / 7) + 1;
 
-          // Chuyển đổi Âm lịch chuẩn UTC+7
-          const lunarArr = convertSolar2Lunar(d, month, year, VN_TIMEZONE);
-          const lunarDay = lunarArr[0];
-          const lunarMonth = lunarArr[1];
-          const lunarYear = lunarArr[2];
-          const lunarLeap = lunarArr[3];
-          const lunarShort = lunarDay + '/' + lunarMonth + (lunarLeap ? 'N' : '');
-          const lunarFull =
-            pad2(lunarDay) + '/' + pad2(lunarMonth) + (lunarLeap ? ' (nhuận)' : '') +
-            '/' + lunarYear + ' Âm lịch (năm ' + getCanChiYear(lunarYear) + ')';
-          const isLunarSpecial = lunarDay === 1 || lunarDay === 15;
-
-          // Kiểm tra Ngày Lễ cố định VN
-          const holidays = getFixedVietnamHolidays(d, month, lunarDay, lunarMonth, lunarLeap);
+          const holidays = schedule.holidayMap.get(jd) || [];
+          const compInfo = schedule.compMap.get(jd) || null;
           const isHoliday = holidays.length > 0;
+          const isComp = Boolean(compInfo);
 
-          // Xác định trạng thái cuối tuần gốc
-          let isSunday = false;
-          let isSatOff = false;
-          let isSatWork = false;
-          let occurrenceInMonth = null;
+          if (wk.isSunday) sundayDates.push(shortDate);
+          if (wk.isSatOff) satOffDates.push(shortDate);
 
-          if (dow === 0) {
-            sundayCount++;
-            occurrenceInMonth = sundayCount;
-            isSunday = true;
-            sundayDates.push(shortDate);
-          } else if (dow === 6) {
-            saturdayCount++;
-            occurrenceInMonth = saturdayCount;
-            if (saturdayCount === 2 || saturdayCount === 4) {
-              isSatOff = true;
-              offSaturdayDates.push(shortDate);
-            } else {
-              isSatWork = true;
-            }
-          }
-
-          // Quy tắc ngày nghỉ duy nhất (unique): CN HOẶC T7 #2/#4 HOẶC Ngày Lễ
-          const isOff = isSunday || isSatOff || isHoliday;
+          const isOff = wk.isWeeklyOff || isHoliday || isComp;
           if (isOff) {
             totalOffUnique++;
           } else {
             totalWorkUnique++;
-            if (isSatWork) {
-              actualWorkSaturdayDates.push(shortDate);
-            }
+            if (wk.isSatWork) actualWorkSatDates.push(shortDate);
           }
 
-          // Phân loại hiển thị, nhãn chính, nhãn phụ trùng lặp & mô tả chi tiết
           let type = 'weekday';
           let badgeText = '';
           let subBadgeText = '';
@@ -2459,93 +3185,108 @@
           let miniSubText = '';
           let miniSubKind = '';
           let statusLabel = 'Ngày làm việc';
-          let reason = 'Ngày làm việc hành chính trong tuần (' + weekdayName + ').';
+          let reason = 'Ngày làm việc hành chính trong tuần (' + wk.weekdayName + ').';
           let overlapKind = 'none'; // 'none' | 'sunday' | 'sat-off' | 'sat-work'
           let overlapNote = '';
 
           if (isHoliday) {
-            holidayDaysCount++;
+            holidayDayCount++;
             type = 'holiday';
-            statusLabel = 'Ngày nghỉ Lễ';
+            statusLabel = 'Lễ / Tết chính thức';
+            badgeText = holidays.map(function (h) { return h.shortLabel; }).join(' & ');
+            miniBadgeText = holidays.map(function (h) { return h.miniLabel; }).join('+');
+            reason = holidays.map(function (h) { return h.name + ' (' + h.basis + ')'; }).join('; ') + '.';
 
-            const combinedShort = holidays.map(function (h) { return h.shortLabel; }).join(' & ');
-            const combinedMini = holidays.map(function (h) { return h.miniLabel; }).join('+');
-            const combinedNames = holidays.map(function (h) { return h.name; }).join(' & ');
-            const combinedBasis = holidays.map(function (h) { return h.basis; }).join(', ');
-
-            badgeText = combinedShort;
-            miniBadgeText = combinedMini;
-            reason = 'Ngày nghỉ Lễ cố định của Việt Nam: ' + combinedNames + ' (' + combinedBasis + ').';
-
-            if (isSunday) {
-              holidayOverlapWeekendOffCount++;
+            if (wk.isSunday) {
+              holidayOverlapWeekendCount++;
               overlapKind = 'sunday';
               subBadgeText = 'Trùng CN';
               subBadgeKind = 'sub-sun';
               miniSubText = 'Trùng CN';
               miniSubKind = 'tag-sub-sun';
-              overlapNote = 'Trùng ngày nghỉ cuối tuần — Chủ Nhật thứ ' + sundayCount + ' trong tháng (có thể áp dụng nghỉ bù theo quy định).';
-            } else if (isSatOff) {
-              holidayOverlapWeekendOffCount++;
+              const compRefs = holidays.filter(function (h) { return h.compEvent; }).map(function (h) {
+                return h.compEvent.weekdayName + ' ' + h.compEvent.formattedDate;
+              });
+              overlapNote = compRefs.length > 0
+                ? 'Trùng Chủ Nhật — đã tự động xếp ngày nghỉ bù vào ' + compRefs.join(', ') + '.'
+                : 'Trùng Chủ Nhật (tính năng tự động tính nghỉ bù đang TẮT).';
+            } else if (wk.isSatOff) {
+              holidayOverlapWeekendCount++;
               overlapKind = 'sat-off';
               subBadgeText = 'Trùng T7 nghỉ';
               subBadgeKind = 'sub-sat-off';
-              miniSubText = 'Trùng T7#' + saturdayCount;
+              miniSubText = 'Trùng T7#' + wk.occurrence;
               miniSubKind = 'tag-sub-sat-off';
-              overlapNote = 'Trùng ngày nghỉ cuối tuần — Thứ 7 thứ ' + saturdayCount + ' trong tháng (có thể áp dụng nghỉ bù theo quy định).';
-            } else if (isSatWork) {
+              const compRefs = holidays.filter(function (h) { return h.compEvent; }).map(function (h) {
+                return h.compEvent.weekdayName + ' ' + h.compEvent.formattedDate;
+              });
+              overlapNote = compRefs.length > 0
+                ? 'Trùng Thứ 7 nghỉ (T7 #' + wk.occurrence + ') — đã tự động xếp ngày nghỉ bù vào ' + compRefs.join(', ') + '.'
+                : 'Trùng Thứ 7 nghỉ (T7 #' + wk.occurrence + ') (tính năng tự động tính nghỉ bù đang TẮT).';
+            } else if (wk.isSatWork) {
               holidayReplaceSatWorkCount++;
               overlapKind = 'sat-work';
               subBadgeText = 'Thay T7 đi làm';
               subBadgeKind = 'sub-sat-work';
-              miniSubText = 'Thay T7#' + saturdayCount;
+              miniSubText = 'Thay T7#' + wk.occurrence;
               miniSubKind = 'tag-sub-sat-work';
-              overlapNote = 'Rơi vào Thứ 7 thứ ' + saturdayCount + ' (theo lịch thường là T7 đi làm) nên được nghỉ Lễ thay cho ngày đi làm.';
+              overlapNote = 'Rơi vào Thứ 7 thứ ' + wk.occurrence + ' (vốn là Thứ 7 đi làm theo quy tắc) nên được nghỉ Lễ/Tết thay cho ngày đi làm và KHÔNG phát sinh ngày nghỉ bù.';
             }
-          } else if (isSunday) {
+          } else if (isComp) {
+            compDayCount++;
+            type = 'comp';
+            statusLabel = 'Ngày nghỉ bù';
+            badgeText = compInfo.shortLabel;
+            miniBadgeText = compInfo.miniLabel;
+            subBadgeText = wk.isSatWork ? 'Thay T7 #' + wk.occurrence : 'Bù ' + compInfo.origWeekdayName;
+            subBadgeKind = wk.isSatWork ? 'sub-sat-work' : 'sub-comp-ref';
+            miniSubText = 'Bù ' + compInfo.origShortDate;
+            miniSubKind = wk.isSatWork ? 'tag-sub-sat-work' : '';
+            reason = compInfo.fullLabel + ' do ngày lễ gốc rơi vào ' + compInfo.origOverlapReason + ' (' + compInfo.origDateStr + ').';
+            if (wk.isSatWork) {
+              overlapNote = 'Được bố trí vào Thứ 7 thứ ' + wk.occurrence + ' (vốn là ngày đi làm theo quy tắc tuần).';
+            }
+          } else if (wk.isSunday) {
             type = 'sunday';
             badgeText = 'Nghỉ CN';
             miniBadgeText = 'Nghỉ CN';
             statusLabel = 'Ngày nghỉ';
-            reason = 'Nghỉ Chủ Nhật hàng tuần (Chủ Nhật thứ ' + sundayCount + ' trong tháng ' + pad2(month) + '/' + year + ').';
-          } else if (isSatOff) {
+            reason = 'Nghỉ Chủ Nhật hằng tuần (Chủ Nhật thứ ' + wk.occurrence + ' trong tháng ' + pad2(month) + '/' + year + ').';
+          } else if (wk.isSatOff) {
             type = 'sat-off';
-            badgeText = 'Nghỉ (T7 #' + saturdayCount + ')';
-            miniBadgeText = 'Nghỉ T7#' + saturdayCount;
+            badgeText = 'Nghỉ T7 #' + wk.occurrence;
+            miniBadgeText = 'Nghỉ T7#' + wk.occurrence;
             statusLabel = 'Ngày nghỉ';
-            reason = 'Thứ 7 thứ ' + saturdayCount + ' trong tháng ' + pad2(month) + '/' + year + ' (được nghỉ theo nguyên tắc nghỉ Thứ 7 thứ 2 và thứ 4).';
-          } else if (isSatWork) {
+            reason = 'Thứ 7 thứ ' + wk.occurrence + ' trong tháng ' + pad2(month) + '/' + year + ' (nghỉ theo nguyên tắc Thứ 7 #2 & #4).';
+          } else if (wk.isSatWork) {
             type = 'sat-work';
-            badgeText = 'Làm (T7 #' + saturdayCount + ')';
-            miniBadgeText = 'Làm T7#' + saturdayCount;
+            badgeText = 'Làm T7 #' + wk.occurrence;
+            miniBadgeText = 'Làm T7#' + wk.occurrence;
             statusLabel = 'Ngày làm việc';
-            reason = 'Thứ 7 thứ ' + saturdayCount + ' trong tháng ' + pad2(month) + '/' + year + ' (ngày đi làm; chỉ nghỉ Thứ 7 thứ 2 và thứ 4).';
+            reason = 'Thứ 7 thứ ' + wk.occurrence + ' trong tháng ' + pad2(month) + '/' + year + ' (ngày đi làm; chỉ nghỉ Thứ 7 #2 & #4).';
           }
 
           const dayRecord = {
+            jd: jd,
             year: year,
             month: month,
             day: d,
-            dow: dow,
-            weekdayName: weekdayName,
+            dow: wk.dow,
+            weekdayName: wk.weekdayName,
+            weekdayShort: wk.weekdayShort,
+            occurrence: wk.occurrence,
+            isSunday: wk.isSunday,
+            isSatOff: wk.isSatOff,
+            isSatWork: wk.isSatWork,
             formattedDate: formattedDate,
             shortDate: shortDate,
             isToday: isToday,
             weekIndexInMonth: weekIndexInMonth,
-            lunar: {
-              day: lunarDay,
-              month: lunarMonth,
-              year: lunarYear,
-              leap: lunarLeap,
-              shortText: lunarShort,
-              fullText: lunarFull,
-              isSpecial: isLunarSpecial
-            },
+            lunar: lunar,
             holidays: holidays,
+            compInfo: compInfo,
             isHoliday: isHoliday,
-            isSunday: isSunday,
-            isSatOff: isSatOff,
-            isSatWork: isSatWork,
+            isComp: isComp,
             isOff: isOff,
             type: type,
             badgeText: badgeText,
@@ -2557,55 +3298,171 @@
             statusLabel: statusLabel,
             reason: reason,
             overlapKind: overlapKind,
-            overlapNote: overlapNote,
-            occurrenceInMonth: occurrenceInMonth
+            overlapNote: overlapNote
           };
 
           days.push(dayRecord);
-          if (isHoliday) {
-            holidaysInMonth.push(dayRecord);
+          if (isHoliday || isComp) {
+            specialDaysInMonth.push(dayRecord);
           }
         }
 
         return {
           year: year,
           month: month,
+          canChi: schedule.canChi,
           daysInMonth: daysInMonth,
           leadingBlanks: leadingBlanks,
           trailingBlanks: trailingBlanks,
           days: days,
-          holidaysInMonth: holidaysInMonth,
+          specialDaysInMonth: specialDaysInMonth,
           stats: {
             totalDays: daysInMonth,
             totalOff: totalOffUnique,
             totalWork: totalWorkUnique,
-            sundayOffCount: sundayCount,
+            sundayOffCount: sundayDates.length,
             sundayDates: sundayDates,
-            satOffCount: offSaturdayDates.length,
-            satOffDates: offSaturdayDates,
-            satWorkCount: actualWorkSaturdayDates.length,
-            satWorkDates: actualWorkSaturdayDates,
-            holidayCount: holidayDaysCount,
-            holidayOverlapWeekendOffCount: holidayOverlapWeekendOffCount,
+            satOffCount: satOffDates.length,
+            satOffDates: satOffDates,
+            satWorkCount: actualWorkSatDates.length,
+            holidayCount: holidayDayCount,
+            compCount: compDayCount,
+            holidayOverlapWeekendCount: holidayOverlapWeekendCount,
             holidayReplaceSatWorkCount: holidayReplaceSatWorkCount
           }
         };
       }
 
+      /** Xây dựng tổng hợp toàn năm cho Tab 3 (6 kỳ nghỉ Lễ/Tết + thống kê cả năm) */
+      function buildYearSummaryData(year) {
+        const schedule = getYearHolidaySchedule(year, state.config);
+        let totalDays = 0;
+        let totalOff = 0;
+        let totalWork = 0;
+        let totalSundays = 0;
+        let totalSatOff = 0;
+        let totalSatWork = 0;
+        let totalHolidayDays = 0;
+        let totalCompDays = 0;
+
+        for (let m = 1; m <= 12; m++) {
+          const mData = buildMonthData(year, m);
+          totalDays += mData.stats.totalDays;
+          totalOff += mData.stats.totalOff;
+          totalWork += mData.stats.totalWork;
+          totalSundays += mData.stats.sundayOffCount;
+          totalSatOff += mData.stats.satOffCount;
+          totalSatWork += mData.stats.satWorkCount;
+          totalHolidayDays += mData.stats.holidayCount;
+          totalCompDays += mData.stats.compCount;
+        }
+
+        const periodDefs = [
+          { id: 'tet-dl', title: '1. Tết Dương lịch', rule: '1 ngày (01/01 Dương lịch)' },
+          {
+            id: 'tet-nd',
+            title: '2. Tết Nguyên Đán ' + schedule.canChi,
+            rule: state.config.tetOption === '2+3'
+              ? '5 ngày Âm lịch (2 ngày cuối năm + M1–M3)'
+              : '5 ngày Âm lịch (1 ngày cuối năm + M1–M4)'
+          },
+          { id: 'gio-to', title: '3. Giỗ Tổ Hùng Vương', rule: '1 ngày (10/03 Âm lịch)' },
+          { id: 'le-30-4', title: '4. Ngày Chiến thắng', rule: '1 ngày (30/04 Dương lịch)' },
+          { id: 'le-1-5', title: '5. Quốc tế Lao động', rule: '1 ngày (01/05 Dương lịch)' },
+          {
+            id: 'quoc-khanh',
+            title: '6. Ngày Quốc khánh',
+            rule: '2 ngày (02/09 + ngày liền kề)'
+          }
+        ];
+
+        const periods = periodDefs.map(function (def) {
+          const events = schedule.officialEvents.filter(function (ev) { return ev.periodId === def.id; });
+          const comps = schedule.compEvents.filter(function (ce) { return ce.periodId === def.id; });
+
+          // Tính tổng chuỗi ngày nghỉ liên tiếp (bao gồm CN, T7 #2/#4, Lễ khác liền kề & Nghỉ bù)
+          const allJds = events.map(function (e) { return e.jd; }).concat(comps.map(function (c) { return c.jd; }));
+          let minJd = Math.min.apply(null, allJds);
+          let maxJd = Math.max.apply(null, allJds);
+
+          while (isJdOffDay(minJd - 1, state.config)) {
+            minJd--;
+          }
+          while (isJdOffDay(maxJd + 1, state.config)) {
+            maxJd++;
+          }
+
+          const streakDays = maxJd - minJd + 1;
+          const [sd, sm, sy] = jdToDate(minJd);
+          const [ed, em, ey] = jdToDate(maxJd);
+          const sWk = getWeekendRule(sy, sm, sd);
+          const eWk = getWeekendRule(ey, em, ed);
+
+          const streakRangeText = streakDays === 1
+            ? sWk.weekdayShort + ' ' + formatShortVN(sd, sm)
+            : sWk.weekdayShort + ' ' + formatShortVN(sd, sm) + (sy !== year ? '/' + sy : '') +
+              ' → ' + eWk.weekdayShort + ' ' + formatShortVN(ed, em) + (ey !== year ? '/' + ey : '');
+
+          const jumpMonth = events.length > 0 ? events[0].month : 1;
+
+          return {
+            id: def.id,
+            title: def.title,
+            rule: def.rule,
+            events: events,
+            comps: comps,
+            streakDays: streakDays,
+            streakRangeText: streakRangeText,
+            jumpYear: year,
+            jumpMonth: jumpMonth
+          };
+        });
+
+        return {
+          year: year,
+          canChi: schedule.canChi,
+          officialCount: schedule.officialEvents.length,
+          stats: {
+            totalDays: totalDays,
+            totalOff: totalOff,
+            totalWork: totalWork,
+            totalSundays: totalSundays,
+            totalSatOff: totalSatOff,
+            totalSatWork: totalSatWork,
+            totalWeekendOff: totalSundays + totalSatOff,
+            totalHolidayDays: totalHolidayDays,
+            totalCompDays: totalCompDays
+          },
+          periods: periods
+        };
+      }
+
       /* ========================================================================
-         4. THAM CHIẾU PHẦN TỬ DOM
+         6. THAM CHIẾU DOM
          ======================================================================== */
       const dom = {
         appRoot: document.getElementById('app-root'),
         printPeriodInfo: document.getElementById('print-period-info'),
         btnPrint: document.getElementById('btn-print'),
         btnDownload: document.getElementById('btn-download'),
-        toggleLunar: document.getElementById('toggle-lunar'),
 
+        // Cấu hình
+        btnToggleSettings: document.getElementById('btn-toggle-settings'),
+        settingsSummaryBadges: document.getElementById('settings-summary-badges'),
+        settingsChevronText: document.getElementById('settings-chevron-text'),
+        settingsPanel: document.getElementById('settings-panel'),
+        cfgLunar: document.getElementById('cfg-lunar'),
+        cfgComp: document.getElementById('cfg-comp'),
+        cfgTet: document.getElementById('cfg-tet'),
+        cfgNational: document.getElementById('cfg-national'),
+
+        // Tabs
         tabSingle: document.getElementById('tab-single'),
         tabRange: document.getElementById('tab-range'),
+        tabYear: document.getElementById('tab-year'),
         panelSingle: document.getElementById('panel-single'),
         panelRange: document.getElementById('panel-range'),
+        panelYear: document.getElementById('panel-year'),
 
         // Tab 1
         btnPrevMonth: document.getElementById('btn-prev-month'),
@@ -2615,9 +3472,9 @@
         singleYearInput: document.getElementById('single-year-input'),
         singleErrorBox: document.getElementById('single-error-box'),
         singleStatsGrid: document.getElementById('single-stats-grid'),
-        singleHolidayStrip: document.getElementById('single-holiday-strip'),
         singleCalendarTitle: document.getElementById('single-calendar-title'),
         singleCalendarGrid: document.getElementById('single-calendar-grid'),
+        singleHolidayStrip: document.getElementById('single-holiday-strip'),
 
         // Tab 2
         rangeStartMonth: document.getElementById('range-start-month'),
@@ -2625,13 +3482,22 @@
         rangeEndMonth: document.getElementById('range-end-month'),
         rangeEndYear: document.getElementById('range-end-year'),
         btnRangeSearch: document.getElementById('btn-range-search'),
-        btnPresetCurrentYear: document.getElementById('btn-preset-current-year'),
         presetButtons: document.querySelectorAll('[data-preset]'),
         rangeErrorBox: document.getElementById('range-error-box'),
         rangeSummaryTitle: document.getElementById('range-summary-title'),
         rangeSummaryGrid: document.getElementById('range-summary-grid'),
         rangeHolidayStrip: document.getElementById('range-holiday-strip'),
         rangeCalendarsGrid: document.getElementById('range-calendars-grid'),
+
+        // Tab 3
+        btnPrevYear: document.getElementById('btn-prev-year'),
+        summaryYearInput: document.getElementById('summary-year-input'),
+        btnNextYear: document.getElementById('btn-next-year'),
+        yearQuickButtons: document.querySelectorAll('[data-year-quick]'),
+        yearErrorBox: document.getElementById('year-error-box'),
+        yearOverviewGrid: document.getElementById('year-overview-grid'),
+        yearTableTitle: document.getElementById('year-table-title'),
+        yearHolidaysTbody: document.getElementById('year-holidays-tbody'),
 
         // Modal & Toast
         dayModal: document.getElementById('day-modal'),
@@ -2643,28 +3509,27 @@
       };
 
       /* ========================================================================
-         5. HÀM HIỂN THỊ GIAO DIỆN (RENDER)
+         7. HÀM RENDER GIAO DIỆN
          ======================================================================== */
 
       function populateMonthSelects() {
-        const selects = [dom.singleMonthSelect, dom.rangeStartMonth, dom.rangeEndMonth];
-        selects.forEach(function (selectEl) {
-          selectEl.innerHTML = '';
+        [dom.singleMonthSelect, dom.rangeStartMonth, dom.rangeEndMonth].forEach(function (sel) {
+          sel.innerHTML = '';
           for (let m = 1; m <= 12; m++) {
             const opt = document.createElement('option');
             opt.value = String(m);
             opt.textContent = 'Tháng ' + m;
-            selectEl.appendChild(opt);
+            sel.appendChild(opt);
           }
         });
       }
 
-      function setInlineError(boxEl, message) {
-        if (!message) {
+      function setInlineError(boxEl, msg) {
+        if (!msg) {
           boxEl.textContent = '';
           boxEl.classList.add('hidden');
         } else {
-          boxEl.textContent = message;
+          boxEl.textContent = msg;
           boxEl.classList.remove('hidden');
         }
       }
@@ -2682,21 +3547,48 @@
           setTimeout(function () {
             if (toast.parentNode) toast.parentNode.removeChild(toast);
           }, 220);
-        }, 3200);
+        }, 3000);
+      }
+
+      function updateSettingsUI() {
+        const cfg = state.config;
+        dom.cfgLunar.checked = cfg.showLunar;
+        dom.cfgComp.checked = cfg.autoCompensatory;
+        dom.cfgTet.value = cfg.tetOption;
+        dom.cfgNational.value = cfg.nationalDayOption;
+        dom.appRoot.classList.toggle('hide-lunar', !cfg.showLunar);
+
+        const tetText = cfg.tetOption === '2+3' ? 'Tết: 2+3' : 'Tết: 1+4';
+        const natText = cfg.nationalDayOption === 'auto'
+          ? 'QK: Tự động'
+          : (cfg.nationalDayOption === 'before' ? 'QK: 01–02/09' : 'QK: 02–03/09');
+
+        dom.settingsSummaryBadges.innerHTML =
+          '<span class="cfg-pill ' + (cfg.showLunar ? 'is-on' : '') + '">Âm lịch: ' + (cfg.showLunar ? 'BẬT' : 'TẮT') + '</span>' +
+          '<span class="cfg-pill ' + (cfg.autoCompensatory ? 'is-on' : '') + '">Nghỉ bù: ' + (cfg.autoCompensatory ? 'BẬT' : 'TẮT') + '</span>' +
+          '<span class="cfg-pill is-on">' + tetText + '</span>' +
+          '<span class="cfg-pill is-on">' + natText + '</span>';
+
+        dom.settingsPanel.classList.toggle('hidden', !state.settingsOpen);
+        dom.btnToggleSettings.setAttribute('aria-expanded', String(state.settingsOpen));
+        dom.settingsChevronText.innerHTML = state.settingsOpen ? 'Thu gọn &#9650;' : 'Mở rộng &#9660;';
       }
 
       function updatePrintPeriodInfo() {
         if (state.activeTab === 'single') {
           dom.printPeriodInfo.textContent =
-            'Kỳ lịch đang in: Tháng ' + pad2(state.singleMonth) + ' / ' + state.singleYear;
+            'Kỳ lịch: Tháng ' + pad2(state.singleMonth) + '/' + state.singleYear + ' (' + getCanChiYear(state.singleYear) + ')';
+        } else if (state.activeTab === 'range') {
+          dom.printPeriodInfo.textContent =
+            'Khoảng tra cứu: Tháng ' + pad2(state.rangeStartMonth) + '/' + state.rangeStartYear +
+            ' – Tháng ' + pad2(state.rangeEndMonth) + '/' + state.rangeEndYear;
         } else {
           dom.printPeriodInfo.textContent =
-            'Kỳ tra cứu: Từ Tháng ' + pad2(state.rangeStartMonth) + '/' + state.rangeStartYear +
-            ' đến Tháng ' + pad2(state.rangeEndMonth) + '/' + state.rangeEndYear;
+            'Tổng hợp Lễ, Tết năm ' + state.summaryYear + ' (' + getCanChiYear(state.summaryYear) + ')';
         }
       }
 
-      function createStatCard(label, value, detailText, cssModifier, highlightDetail) {
+      function createStatCard(label, value, detailText, cssModifier) {
         const card = document.createElement('div');
         card.className = 'stat-card ' + cssModifier;
 
@@ -2713,7 +3605,7 @@
 
         if (detailText) {
           const det = document.createElement('div');
-          det.className = 'stat-detail' + (highlightDetail ? ' highlight-overlap' : '');
+          det.className = 'stat-detail';
           det.textContent = detailText;
           card.appendChild(det);
         }
@@ -2721,34 +3613,15 @@
         return card;
       }
 
-      /** Tạo mô tả phụ cho thẻ Ngày Lễ cố định */
-      function buildHolidayStatDetail(holidayCount, overlapWeekendCount, replaceSatWorkCount) {
-        if (holidayCount === 0) {
-          return 'Không có ngày Lễ cố định';
-        }
-        const parts = [];
-        if (overlapWeekendCount > 0) {
-          parts.push(overlapWeekendCount + ' ngày trùng CN/T7 nghỉ');
-        }
-        if (replaceSatWorkCount > 0) {
-          parts.push(replaceSatWorkCount + ' ngày thay T7 đi làm');
-        }
-        if (parts.length === 0) {
-          return 'Tất cả rơi vào ngày T2–T6';
-        }
-        return parts.join(' • ');
-      }
-
-      /** Render thanh tóm tắt danh sách Ngày Lễ (dùng chung cho Tab 1 và Tab 2) */
-      function renderHolidayStrip(containerEl, titleText, holidayEntries, hideWhenEmpty) {
-        if (holidayEntries.length === 0 && hideWhenEmpty) {
-          containerEl.innerHTML = '';
-          containerEl.classList.add('hidden');
-          return;
-        }
-
-        containerEl.classList.remove('hidden');
+      /** Render thanh danh sách Lễ/Tết & Nghỉ bù (dùng cho Tab 1 & Tab 2) */
+      function renderSpecialDaysStrip(containerEl, titleText, entries) {
         containerEl.innerHTML = '';
+        let holCount = 0;
+        let compCount = 0;
+        entries.forEach(function (it) {
+          if (it.dayInfo.isHoliday) holCount++;
+          if (it.dayInfo.isComp) compCount++;
+        });
 
         const header = document.createElement('div');
         header.className = 'holiday-strip-header';
@@ -2757,255 +3630,247 @@
         title.className = 'holiday-strip-title';
         title.innerHTML = '&#9733; ' + titleText;
 
-        const countBadge = document.createElement('span');
-        countBadge.className = 'holiday-strip-count';
-        countBadge.textContent = holidayEntries.length + ' ngày Lễ';
+        const countsWrap = document.createElement('div');
+        countsWrap.className = 'holiday-strip-counts';
+        countsWrap.innerHTML =
+          '<span class="count-chip chip-hol">' + holCount + ' ngày Lễ/Tết</span>' +
+          '<span class="count-chip chip-comp">' + compCount + ' ngày Nghỉ bù</span>';
 
         header.appendChild(title);
-        header.appendChild(countBadge);
+        header.appendChild(countsWrap);
         containerEl.appendChild(header);
 
-        if (holidayEntries.length === 0) {
-          const emptyNote = document.createElement('div');
-          emptyNote.className = 'holiday-empty-note';
-          emptyNote.textContent = 'Không có ngày Lễ cố định nào trong khoảng thời gian đang tra cứu.';
-          containerEl.appendChild(emptyNote);
+        if (entries.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'holiday-empty-note';
+          empty.textContent = 'Không có ngày Lễ/Tết hoặc ngày Nghỉ bù trong giai đoạn này.';
+          containerEl.appendChild(empty);
           return;
         }
 
-        const listWrap = document.createElement('div');
-        listWrap.className = 'holiday-items-list';
+        const list = document.createElement('div');
+        list.className = 'holiday-items-list';
 
-        holidayEntries.forEach(function (entry) {
-          const dayInfo = entry.dayInfo;
-          const monthStats = entry.monthStats;
+        entries.forEach(function (entry) {
+          const dInfo = entry.dayInfo;
+          const mStats = entry.monthStats;
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'holiday-item-btn';
+          btn.className = 'holiday-item-btn' + (dInfo.isComp ? ' is-comp-item' : '');
 
           const dateSpan = document.createElement('span');
           dateSpan.className = 'holiday-item-date';
-          dateSpan.textContent = dayInfo.weekdayName + ', ' + dayInfo.formattedDate;
+          dateSpan.textContent = (dInfo.isHoliday ? '★ ' : '↻ ') + dInfo.weekdayShort + ', ' + dInfo.formattedDate;
+          btn.appendChild(dateSpan);
 
-          const nameSpan = document.createElement('span');
-          nameSpan.textContent = '— ' + dayInfo.holidays.map(function (h) { return h.name; }).join(' & ');
+          const descSpan = document.createElement('span');
+          if (dInfo.isHoliday) {
+            descSpan.textContent = '— ' + dInfo.holidays.map(function (h) { return h.name; }).join(' & ');
+          } else {
+            descSpan.textContent = '— ' + dInfo.compInfo.fullLabel;
+          }
+          btn.appendChild(descSpan);
 
           const lunarSpan = document.createElement('span');
           lunarSpan.className = 'holiday-item-lunar';
-          lunarSpan.textContent = '(ÂL: ' + dayInfo.lunar.shortText + ')';
-
-          btn.appendChild(dateSpan);
-          btn.appendChild(nameSpan);
+          lunarSpan.textContent = '(ÂL ' + dInfo.lunar.fullShort + ')';
           btn.appendChild(lunarSpan);
 
-          if (dayInfo.overlapKind === 'sunday') {
-            const note = document.createElement('span');
-            note.className = 'holiday-item-note note-overlap-sun';
-            note.textContent = 'Trùng CN';
-            btn.appendChild(note);
-          } else if (dayInfo.overlapKind === 'sat-off') {
-            const note = document.createElement('span');
-            note.className = 'holiday-item-note note-overlap-sat-off';
-            note.textContent = 'Trùng T7 nghỉ';
-            btn.appendChild(note);
-          } else if (dayInfo.overlapKind === 'sat-work') {
-            const note = document.createElement('span');
-            note.className = 'holiday-item-note note-replace-sat-work';
-            note.textContent = 'Thay T7 đi làm';
-            btn.appendChild(note);
+          if (dInfo.overlapKind === 'sunday') {
+            const tag = document.createElement('span');
+            tag.className = 'holiday-item-note note-sun';
+            tag.textContent = 'Trùng CN';
+            btn.appendChild(tag);
+          } else if (dInfo.overlapKind === 'sat-off') {
+            const tag = document.createElement('span');
+            tag.className = 'holiday-item-note note-sat-off';
+            tag.textContent = 'Trùng T7 nghỉ';
+            btn.appendChild(tag);
+          } else if (dInfo.overlapKind === 'sat-work') {
+            const tag = document.createElement('span');
+            tag.className = 'holiday-item-note note-sat-work';
+            tag.textContent = 'Thay T7 đi làm';
+            btn.appendChild(tag);
+          } else if (dInfo.isComp) {
+            const tag = document.createElement('span');
+            tag.className = 'holiday-item-note note-comp';
+            tag.textContent = 'Nghỉ bù';
+            btn.appendChild(tag);
           }
 
           btn.addEventListener('click', function () {
-            openDayDetailModal(dayInfo, monthStats);
+            openDayDetailModal(dInfo, mStats);
           });
-
-          listWrap.appendChild(btn);
+          list.appendChild(btn);
         });
 
-        containerEl.appendChild(listWrap);
+        containerEl.appendChild(list);
       }
 
       /** Render Tab 1: Xem từng tháng */
       function renderSingleMonth() {
-        const monthData = buildMonthData(state.singleYear, state.singleMonth);
-        const st = monthData.stats;
+        const mData = buildMonthData(state.singleYear, state.singleMonth);
+        const st = mData.stats;
 
-        // Đồng bộ các ô chọn
         dom.singleMonthSelect.value = String(state.singleMonth);
         dom.singleYearInput.value = String(state.singleYear);
 
-        // Khóa nút lùi tháng khi ở Tháng 01/2026
         dom.btnPrevMonth.disabled = state.singleYear === MIN_YEAR && state.singleMonth === 1;
         dom.btnNextMonth.disabled = state.singleYear === MAX_YEAR && state.singleMonth === 12;
 
-        // Tiêu đề tháng
-        dom.singleCalendarTitle.textContent = 'Tháng ' + pad2(state.singleMonth) + ' / ' + state.singleYear;
+        dom.singleCalendarTitle.innerHTML =
+          '<span>Tháng ' + pad2(state.singleMonth) + ' / ' + state.singleYear + '</span>' +
+          '<span class="calendar-canchi-sub">Năm ' + mData.canChi + '</span>';
 
-        // 5 Thẻ thống kê (KHÔNG đếm trùng)
+        // 6 thẻ thống kê tháng (không đếm trùng)
         dom.singleStatsGrid.innerHTML = '';
         dom.singleStatsGrid.appendChild(
-          createStatCard(
-            'Tổng ngày nghỉ (thực tế)',
-            st.totalOff + ' ngày',
-            'Trên tổng ' + st.totalDays + ' ngày (không đếm trùng)',
-            'stat-off',
-            false
-          )
+          createStatCard('Tổng ngày nghỉ thực tế', st.totalOff + ' ngày', 'Trên ' + st.totalDays + ' ngày (không đếm trùng)', 'stat-off')
+        );
+        dom.singleStatsGrid.appendChild(
+          createStatCard('Số Chủ Nhật', st.sundayOffCount + ' ngày', st.sundayDates.join(', '), 'stat-sun')
+        );
+        dom.singleStatsGrid.appendChild(
+          createStatCard('Số T7 nghỉ (#2 & #4)', st.satOffCount + ' ngày', st.satOffDates.join(', '), 'stat-sat')
         );
         dom.singleStatsGrid.appendChild(
           createStatCard(
-            'Nghỉ Chủ Nhật',
-            st.sundayOffCount + ' ngày',
-            'Ngày: ' + st.sundayDates.join(', '),
-            'stat-sun',
-            false
-          )
-        );
-        dom.singleStatsGrid.appendChild(
-          createStatCard(
-            'Nghỉ Thứ 7 (T7 #2 & #4)',
-            st.satOffCount + ' ngày',
-            'Ngày: ' + st.satOffDates.join(', '),
-            'stat-sat',
-            false
-          )
-        );
-        dom.singleStatsGrid.appendChild(
-          createStatCard(
-            'Ngày Lễ cố định',
+            'Số ngày Lễ / Tết',
             st.holidayCount + ' ngày',
-            buildHolidayStatDetail(st.holidayCount, st.holidayOverlapWeekendOffCount, st.holidayReplaceSatWorkCount),
-            'stat-hol',
-            st.holidayOverlapWeekendOffCount > 0
+            st.holidayOverlapWeekendCount > 0 ? st.holidayOverlapWeekendCount + ' ngày trùng cuối tuần' : (st.holidayCount > 0 ? 'Lễ/Tết chính thức' : 'Không có Lễ/Tết'),
+            'stat-hol'
           )
         );
         dom.singleStatsGrid.appendChild(
           createStatCard(
-            'Ngày đi làm',
-            st.totalWork + ' ngày',
-            'Gồm ' + st.satWorkCount + ' ngày Thứ 7 đi làm',
-            'stat-work',
-            false
+            'Số ngày Nghỉ bù',
+            st.compCount + ' ngày',
+            state.config.autoCompensatory ? (st.compCount > 0 ? 'Tự động tính bù' : 'Không phát sinh') : 'Đang tắt nghỉ bù',
+            'stat-comp'
           )
         );
-
-        // Thanh tóm tắt Ngày Lễ của tháng (chỉ hiện nếu tháng có Ngày Lễ)
-        const monthHolidayEntries = monthData.holidaysInMonth.map(function (dInfo) {
-          return { dayInfo: dInfo, monthStats: st };
-        });
-        renderHolidayStrip(
-          dom.singleHolidayStrip,
-          'Ngày Lễ cố định trong Tháng ' + pad2(state.singleMonth) + '/' + state.singleYear,
-          monthHolidayEntries,
-          true
+        dom.singleStatsGrid.appendChild(
+          createStatCard('Tổng ngày đi làm', st.totalWork + ' ngày', 'Gồm ' + st.satWorkCount + ' ngày T7 đi làm', 'stat-work')
         );
 
-        // Lưới lịch tháng
+        // Render lưới lịch T2 -> CN
         dom.singleCalendarGrid.innerHTML = '';
-        const fragment = document.createDocumentFragment();
+        const frag = document.createDocumentFragment();
 
-        for (let i = 0; i < monthData.leadingBlanks; i++) {
+        for (let i = 0; i < mData.leadingBlanks; i++) {
           const blank = document.createElement('div');
           blank.className = 'day-blank';
           blank.setAttribute('aria-hidden', 'true');
-          fragment.appendChild(blank);
+          frag.appendChild(blank);
         }
 
-        monthData.days.forEach(function (dayInfo) {
+        mData.days.forEach(function (dInfo) {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'day-cell type-' + dayInfo.type + (dayInfo.isToday ? ' is-today' : '');
+          btn.className = 'day-cell type-' + dInfo.type + (dInfo.isToday ? ' is-today' : '');
           btn.setAttribute(
             'aria-label',
-            dayInfo.weekdayName + ', ngày ' + dayInfo.formattedDate +
-            ' (Âm lịch ' + dayInfo.lunar.shortText + ') - ' + dayInfo.statusLabel +
-            (dayInfo.badgeText ? ' - ' + dayInfo.badgeText : '')
+            dInfo.weekdayName + ', ' + dInfo.formattedDate + ' (ÂL ' + dInfo.lunar.fullShort + ') - ' + dInfo.statusLabel +
+            (dInfo.badgeText ? ' - ' + dInfo.badgeText : '')
           );
 
-          // Hàng trên: Số ngày Dương (+ ngôi sao nếu là Lễ) bên trái, Ngày Âm lịch bên phải
           const topRow = document.createElement('div');
           topRow.className = 'day-top-row';
 
           const numGroup = document.createElement('span');
           numGroup.className = 'day-num-group';
 
-          const numSpan = document.createElement('span');
-          numSpan.className = 'day-number';
-          numSpan.textContent = String(dayInfo.day);
-          numGroup.appendChild(numSpan);
+          const numEl = document.createElement('span');
+          numEl.className = 'day-number';
+          numEl.textContent = String(dInfo.day);
+          numGroup.appendChild(numEl);
 
-          if (dayInfo.isHoliday) {
-            const star = document.createElement('span');
-            star.className = 'holiday-star';
-            star.setAttribute('aria-hidden', 'true');
-            star.innerHTML = '&#9733;';
-            numGroup.appendChild(star);
+          if (dInfo.isHoliday) {
+            const sym = document.createElement('span');
+            sym.className = 'day-symbol symbol-hol';
+            sym.setAttribute('aria-hidden', 'true');
+            sym.innerHTML = '&#9733;';
+            numGroup.appendChild(sym);
+          } else if (dInfo.isComp) {
+            const sym = document.createElement('span');
+            sym.className = 'day-symbol symbol-comp';
+            sym.setAttribute('aria-hidden', 'true');
+            sym.innerHTML = '&#8635;';
+            numGroup.appendChild(sym);
           }
 
           topRow.appendChild(numGroup);
 
-          const lunarSpan = document.createElement('span');
-          lunarSpan.className = 'lunar-tag' + (dayInfo.lunar.isSpecial ? ' lunar-special' : '');
-          lunarSpan.textContent = dayInfo.lunar.shortText;
-          lunarSpan.title = 'Âm lịch: ' + dayInfo.lunar.fullText;
-          topRow.appendChild(lunarSpan);
+          const lunarEl = document.createElement('span');
+          lunarEl.className = 'lunar-tag' + (dInfo.lunar.isSpecial ? ' lunar-special' : '');
+          lunarEl.textContent = dInfo.lunar.cellText;
+          lunarEl.title = 'Âm lịch: ' + dInfo.lunar.fullText;
+          topRow.appendChild(lunarEl);
 
           btn.appendChild(topRow);
 
-          // Vùng nhãn trạng thái
-          const badgesWrap = document.createElement('div');
-          badgesWrap.className = 'day-badges';
+          const badges = document.createElement('div');
+          badges.className = 'day-badges';
 
-          if (dayInfo.isToday) {
+          if (dInfo.isToday) {
             const todayPill = document.createElement('span');
             todayPill.className = 'today-pill';
             todayPill.textContent = 'Hôm nay';
-            badgesWrap.appendChild(todayPill);
+            badges.appendChild(todayPill);
           }
 
-          if (dayInfo.badgeText) {
+          if (dInfo.badgeText) {
             const badge = document.createElement('span');
             badge.className = 'status-badge';
-            badge.textContent = dayInfo.badgeText;
-            badgesWrap.appendChild(badge);
+            badge.textContent = dInfo.badgeText;
+            badges.appendChild(badge);
           } else {
             const subtle = document.createElement('span');
             subtle.className = 'work-subtle';
             subtle.textContent = 'Đi làm';
-            badgesWrap.appendChild(subtle);
+            badges.appendChild(subtle);
           }
 
-          if (dayInfo.subBadgeText) {
-            const subBadge = document.createElement('span');
-            subBadge.className = 'sub-badge ' + dayInfo.subBadgeKind;
-            subBadge.textContent = dayInfo.subBadgeText;
-            badgesWrap.appendChild(subBadge);
+          if (dInfo.subBadgeText) {
+            const sub = document.createElement('span');
+            sub.className = 'sub-badge ' + dInfo.subBadgeKind;
+            sub.textContent = dInfo.subBadgeText;
+            badges.appendChild(sub);
           }
 
-          btn.appendChild(badgesWrap);
-
+          btn.appendChild(badges);
           btn.addEventListener('click', function () {
-            openDayDetailModal(dayInfo, st);
+            openDayDetailModal(dInfo, st);
           });
 
-          fragment.appendChild(btn);
+          frag.appendChild(btn);
         });
 
-        for (let j = 0; j < monthData.trailingBlanks; j++) {
+        for (let j = 0; j < mData.trailingBlanks; j++) {
           const blank = document.createElement('div');
           blank.className = 'day-blank';
           blank.setAttribute('aria-hidden', 'true');
-          fragment.appendChild(blank);
+          frag.appendChild(blank);
         }
 
-        dom.singleCalendarGrid.appendChild(fragment);
+        dom.singleCalendarGrid.appendChild(frag);
+
+        // Thanh danh sách Lễ/Tết & Nghỉ bù bên dưới lịch
+        const entries = mData.specialDaysInMonth.map(function (dInfo) {
+          return { dayInfo: dInfo, monthStats: st };
+        });
+        renderSpecialDaysStrip(
+          dom.singleHolidayStrip,
+          'Lễ/Tết & Nghỉ bù trong Tháng ' + pad2(state.singleMonth) + '/' + state.singleYear,
+          entries
+        );
+
         updatePrintPeriodInfo();
       }
 
       function updatePresetButtonsUI() {
         dom.presetButtons.forEach(function (btn) {
-          const isMatch = btn.getAttribute('data-preset') === state.activePreset;
-          btn.classList.toggle('active-preset', isMatch);
+          btn.classList.toggle('active-preset', btn.getAttribute('data-preset') === state.activePreset);
         });
       }
 
@@ -3021,7 +3886,7 @@
           return;
         }
         if (sYear < MIN_YEAR || eYear < MIN_YEAR) {
-          setInlineError(dom.rangeErrorBox, 'Chương trình chỉ hỗ trợ tra cứu từ Tháng 01/' + MIN_YEAR + ' trở đi. Vui lòng chọn năm >= ' + MIN_YEAR + '.');
+          setInlineError(dom.rangeErrorBox, 'Chương trình hỗ trợ tra cứu từ Tháng 01/' + MIN_YEAR + ' trở đi. Vui lòng nhập năm >= ' + MIN_YEAR + '.');
           return;
         }
         if (sYear > MAX_YEAR || eYear > MAX_YEAR) {
@@ -3031,17 +3896,11 @@
 
         const totalMonths = diffMonthsInclusive(sYear, sMonth, eYear, eMonth);
         if (totalMonths <= 0) {
-          setInlineError(
-            dom.rangeErrorBox,
-            'Mốc bắt đầu (Tháng ' + pad2(sMonth) + '/' + sYear + ') không được lớn hơn mốc kết thúc (Tháng ' + pad2(eMonth) + '/' + eYear + ').'
-          );
+          setInlineError(dom.rangeErrorBox, 'Mốc bắt đầu không được lớn hơn mốc kết thúc.');
           return;
         }
         if (totalMonths > MAX_RANGE_MONTHS) {
-          setInlineError(
-            dom.rangeErrorBox,
-            'Khoảng thời gian đang chọn là ' + totalMonths + ' tháng. Vui lòng chọn tối đa ' + MAX_RANGE_MONTHS + ' tháng mỗi lần tra cứu.'
-          );
+          setInlineError(dom.rangeErrorBox, 'Khoảng chọn hiện là ' + totalMonths + ' tháng. Tối đa ' + MAX_RANGE_MONTHS + ' tháng mỗi lần tra cứu.');
           return;
         }
 
@@ -3051,18 +3910,9 @@
         state.rangeEndYear = eYear;
         state.rangeEndMonth = eMonth;
 
-        // Tính dữ liệu từng tháng & cộng dồn tổng hợp
         const monthsList = [];
-        const allHolidayEntries = [];
-        let aggDays = 0;
-        let aggOff = 0;
-        let aggWork = 0;
-        let aggSundays = 0;
-        let aggSatOff = 0;
-        let aggSatWork = 0;
-        let aggHolidays = 0;
-        let aggHolidayOverlapWeekend = 0;
-        let aggHolidayReplaceSatWork = 0;
+        const allSpecialEntries = [];
+        let aggDays = 0, aggOff = 0, aggWork = 0, aggSun = 0, aggSatOff = 0, aggSatWork = 0, aggHol = 0, aggComp = 0;
 
         for (let i = 0; i < totalMonths; i++) {
           const ym = addMonths(sYear, sMonth, i);
@@ -3072,15 +3922,14 @@
           aggDays += mData.stats.totalDays;
           aggOff += mData.stats.totalOff;
           aggWork += mData.stats.totalWork;
-          aggSundays += mData.stats.sundayOffCount;
+          aggSun += mData.stats.sundayOffCount;
           aggSatOff += mData.stats.satOffCount;
           aggSatWork += mData.stats.satWorkCount;
-          aggHolidays += mData.stats.holidayCount;
-          aggHolidayOverlapWeekend += mData.stats.holidayOverlapWeekendOffCount;
-          aggHolidayReplaceSatWork += mData.stats.holidayReplaceSatWorkCount;
+          aggHol += mData.stats.holidayCount;
+          aggComp += mData.stats.compCount;
 
-          mData.holidaysInMonth.forEach(function (dInfo) {
-            allHolidayEntries.push({ dayInfo: dInfo, monthStats: mData.stats });
+          mData.specialDaysInMonth.forEach(function (dInfo) {
+            allSpecialEntries.push({ dayInfo: dInfo, monthStats: mData.stats });
           });
         }
 
@@ -3088,65 +3937,35 @@
           'Tổng hợp giai đoạn: Tháng ' + pad2(sMonth) + '/' + sYear +
           ' – Tháng ' + pad2(eMonth) + '/' + eYear + ' (' + totalMonths + ' tháng)';
 
-        // Render 5 thẻ thống kê tổng hợp (KHÔNG đếm trùng)
         dom.rangeSummaryGrid.innerHTML = '';
         dom.rangeSummaryGrid.appendChild(
-          createStatCard(
-            'Tổng ngày nghỉ (thực tế)',
-            aggOff + ' ngày',
-            'Trên tổng ' + aggDays + ' ngày (không đếm trùng)',
-            'stat-off',
-            false
-          )
+          createStatCard('Tổng ngày nghỉ thực tế', aggOff + ' ngày', 'Trên ' + aggDays + ' ngày (không đếm trùng)', 'stat-off')
         );
         dom.rangeSummaryGrid.appendChild(
-          createStatCard(
-            'Nghỉ Chủ Nhật',
-            aggSundays + ' ngày',
-            'Tất cả Chủ Nhật trong ' + totalMonths + ' tháng',
-            'stat-sun',
-            false
-          )
+          createStatCard('Tổng Chủ Nhật', aggSun + ' ngày', 'Trong ' + totalMonths + ' tháng', 'stat-sun')
         );
         dom.rangeSummaryGrid.appendChild(
-          createStatCard(
-            'Nghỉ Thứ 7 (T7 #2 & #4)',
-            aggSatOff + ' ngày',
-            'Mỗi tháng 2 ngày T7 #2 & #4',
-            'stat-sat',
-            false
-          )
+          createStatCard('Tổng T7 nghỉ (#2 & #4)', aggSatOff + ' ngày', '2 ngày Thứ 7 / tháng', 'stat-sat')
         );
         dom.rangeSummaryGrid.appendChild(
-          createStatCard(
-            'Ngày Lễ cố định',
-            aggHolidays + ' ngày',
-            buildHolidayStatDetail(aggHolidays, aggHolidayOverlapWeekend, aggHolidayReplaceSatWork),
-            'stat-hol',
-            aggHolidayOverlapWeekend > 0
-          )
+          createStatCard('Tổng Lễ / Tết', aggHol + ' ngày', 'Lễ/Tết chính thức', 'stat-hol')
         );
         dom.rangeSummaryGrid.appendChild(
-          createStatCard(
-            'Ngày đi làm',
-            aggWork + ' ngày',
-            'Gồm ' + aggSatWork + ' ngày T7 đi làm (' + Math.round((aggWork / aggDays) * 100) + '%)',
-            'stat-work',
-            false
-          )
+          createStatCard('Tổng Nghỉ bù', aggComp + ' ngày', state.config.autoCompensatory ? 'Phát sinh khi trùng cuối tuần' : 'Đang tắt nghỉ bù', 'stat-comp')
+        );
+        dom.rangeSummaryGrid.appendChild(
+          createStatCard('Tổng ngày đi làm', aggWork + ' ngày', 'Gồm ' + aggSatWork + ' ngày T7 đi làm', 'stat-work')
         );
 
-        // Render danh sách toàn bộ Ngày Lễ cố định trong khoảng
-        renderHolidayStrip(
+        renderSpecialDaysStrip(
           dom.rangeHolidayStrip,
-          'Danh sách Ngày Lễ cố định trong khoảng thời gian đã chọn',
-          allHolidayEntries,
-          false
+          'Danh sách Lễ/Tết & Nghỉ bù trong khoảng thời gian đã chọn',
+          allSpecialEntries
         );
 
-        // Render lưới các thẻ lịch tháng mini
+        // Lưới lịch mini từng tháng
         dom.rangeCalendarsGrid.innerHTML = '';
-        const gridFragment = document.createDocumentFragment();
+        const gridFrag = document.createDocumentFragment();
 
         monthsList.forEach(function (mData) {
           const st = mData.stats;
@@ -3168,25 +3987,16 @@
           top.appendChild(pill);
           card.appendChild(top);
 
-          // Thanh thống kê riêng của tháng
           const miniStats = document.createElement('div');
           miniStats.className = 'mini-month-stats';
-          let holSummaryHtml = '';
-          if (st.holidayCount > 0) {
-            holSummaryHtml =
-              '<span>&bull;</span><span>Lễ: <strong class="mini-stat-hol">' +
-              st.holidayCount + ' ngày' +
-              (st.holidayOverlapWeekendOffCount > 0 ? ' (' + st.holidayOverlapWeekendOffCount + ' trùng cuối tuần)' : '') +
-              '</strong></span>';
-          }
           miniStats.innerHTML =
             '<span>CN: <strong class="mini-stat-sun">' + st.sundayOffCount + '</strong></span>' +
             '<span>&bull;</span>' +
             '<span>T7 nghỉ: <strong class="mini-stat-sat">' + st.satOffCount + ' (' + st.satOffDates.join(', ') + ')</strong></span>' +
-            holSummaryHtml;
+            (st.holidayCount > 0 ? '<span>&bull;</span><span>Lễ: <strong class="mini-stat-hol">' + st.holidayCount + '</strong></span>' : '') +
+            (st.compCount > 0 ? '<span>&bull;</span><span>Bù: <strong class="mini-stat-comp">' + st.compCount + '</strong></span>' : '');
           card.appendChild(miniStats);
 
-          // Hàng thứ T2..CN
           const wkRow = document.createElement('div');
           wkRow.className = 'mini-weekday-row';
           ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach(function (lbl, idx) {
@@ -3197,7 +4007,6 @@
           });
           card.appendChild(wkRow);
 
-          // Lưới ngày mini
           const daysGrid = document.createElement('div');
           daysGrid.className = 'mini-days-grid';
 
@@ -3208,15 +4017,13 @@
             daysGrid.appendChild(blank);
           }
 
-          mData.days.forEach(function (dayInfo) {
+          mData.days.forEach(function (dInfo) {
             const cell = document.createElement('button');
             cell.type = 'button';
-            cell.className = 'mini-day-cell type-' + dayInfo.type + (dayInfo.isToday ? ' is-today' : '');
+            cell.className = 'mini-day-cell type-' + dInfo.type + (dInfo.isToday ? ' is-today' : '');
             cell.setAttribute(
               'aria-label',
-              dayInfo.weekdayName + ', ' + dayInfo.formattedDate +
-              ' (Âm lịch ' + dayInfo.lunar.shortText + ') - ' + dayInfo.statusLabel +
-              (dayInfo.badgeText ? ' (' + dayInfo.badgeText + ')' : '')
+              dInfo.weekdayName + ', ' + dInfo.formattedDate + ' (ÂL ' + dInfo.lunar.fullShort + ') - ' + dInfo.statusLabel
             );
 
             const head = document.createElement('div');
@@ -3224,12 +4031,13 @@
 
             const num = document.createElement('span');
             num.className = 'day-number';
-            num.textContent = (dayInfo.isHoliday ? '★' : '') + String(dayInfo.day);
+            const prefixSym = dInfo.isHoliday ? '★' : (dInfo.isComp ? '↻' : '');
+            num.textContent = prefixSym + String(dInfo.day);
             head.appendChild(num);
 
             const lunarEl = document.createElement('span');
-            lunarEl.className = 'lunar-tag' + (dayInfo.lunar.isSpecial ? ' lunar-special' : '');
-            lunarEl.textContent = dayInfo.lunar.shortText;
+            lunarEl.className = 'lunar-tag' + (dInfo.lunar.isSpecial ? ' lunar-special' : '');
+            lunarEl.textContent = dInfo.lunar.cellText;
             head.appendChild(lunarEl);
 
             cell.appendChild(head);
@@ -3237,33 +4045,31 @@
             const tagsWrap = document.createElement('div');
             tagsWrap.className = 'mini-tags-wrap';
 
-            if (dayInfo.isToday) {
-              const todayDot = document.createElement('span');
-              todayDot.className = 'mini-today-dot';
-              todayDot.textContent = 'Hôm nay';
-              tagsWrap.appendChild(todayDot);
+            if (dInfo.isToday) {
+              const dot = document.createElement('span');
+              dot.className = 'mini-today-dot';
+              dot.textContent = 'Hôm nay';
+              tagsWrap.appendChild(dot);
             }
 
-            if (dayInfo.miniBadgeText) {
+            if (dInfo.miniBadgeText) {
               const tag = document.createElement('span');
               tag.className = 'mini-tag tag-primary';
-              tag.textContent = dayInfo.miniBadgeText;
+              tag.textContent = dInfo.miniBadgeText;
               tagsWrap.appendChild(tag);
             }
 
-            if (dayInfo.miniSubText) {
-              const subTag = document.createElement('span');
-              subTag.className = 'mini-tag ' + dayInfo.miniSubKind;
-              subTag.textContent = dayInfo.miniSubText;
-              tagsWrap.appendChild(subTag);
+            if (dInfo.miniSubText) {
+              const sub = document.createElement('span');
+              sub.className = 'mini-tag ' + dInfo.miniSubKind;
+              sub.textContent = dInfo.miniSubText;
+              tagsWrap.appendChild(sub);
             }
 
             cell.appendChild(tagsWrap);
-
             cell.addEventListener('click', function () {
-              openDayDetailModal(dayInfo, st);
+              openDayDetailModal(dInfo, st);
             });
-
             daysGrid.appendChild(cell);
           });
 
@@ -3275,86 +4081,221 @@
           }
 
           card.appendChild(daysGrid);
-          gridFragment.appendChild(card);
+          gridFrag.appendChild(card);
         });
 
-        dom.rangeCalendarsGrid.appendChild(gridFragment);
+        dom.rangeCalendarsGrid.appendChild(gridFrag);
         updatePresetButtonsUI();
         updatePrintPeriodInfo();
       }
 
-      /** Mở Modal thông tin chi tiết khi bấm vào một ô ngày */
-      function openDayDetailModal(dayInfo, monthStats) {
-        dom.dayModalTitle.textContent = 'Thông tin ngày ' + dayInfo.formattedDate;
+      /** Render Tab 3: Tổng hợp Lễ/Tết năm */
+      function renderYearSummary() {
+        const year = state.summaryYear;
+        const data = buildYearSummaryData(year);
+        const st = data.stats;
+
+        dom.summaryYearInput.value = String(year);
+        dom.btnPrevYear.disabled = year <= MIN_YEAR;
+        dom.btnNextYear.disabled = year >= MAX_YEAR;
+
+        dom.yearQuickButtons.forEach(function (btn) {
+          btn.classList.toggle('active-preset', parseInt(btn.getAttribute('data-year-quick'), 10) === year);
+        });
+
+        // 5 Thẻ tổng quan năm
+        dom.yearOverviewGrid.innerHTML = '';
+        dom.yearOverviewGrid.appendChild(
+          createStatCard('Năm Dương / Can Chi', year + ' (' + data.canChi + ')', 'Tổng ' + st.totalDays + ' ngày trong năm', 'stat-year')
+        );
+        dom.yearOverviewGrid.appendChild(
+          createStatCard('Lễ / Tết chính thức', data.officialCount + ' ngày', 'Đầy đủ 6 kỳ nghỉ theo Điều 112 BLLĐ', 'stat-hol')
+        );
+        dom.yearOverviewGrid.appendChild(
+          createStatCard(
+            'Ngày Nghỉ bù phát sinh',
+            st.totalCompDays + ' ngày',
+            state.config.autoCompensatory ? 'Khi Lễ/Tết trùng CN hoặc T7 #2/#4' : 'Tính năng nghỉ bù đang TẮT',
+            'stat-comp'
+          )
+        );
+        dom.yearOverviewGrid.appendChild(
+          createStatCard('Nghỉ cuối tuần cả năm', st.totalWeekendOff + ' ngày', st.totalSundays + ' CN + ' + st.totalSatOff + ' T7 nghỉ (#2, #4)', 'stat-sat')
+        );
+        dom.yearOverviewGrid.appendChild(
+          createStatCard('Tổng ngày nghỉ cả năm', st.totalOff + ' ngày', 'Không đếm trùng • Đi làm ' + st.totalWork + ' ngày', 'stat-off')
+        );
+
+        dom.yearTableTitle.textContent = 'Bảng tổng hợp 6 kỳ nghỉ Lễ, Tết năm ' + year + ' (' + data.canChi + ')';
+
+        // Render bảng 6 kỳ nghỉ
+        dom.yearHolidaysTbody.innerHTML = '';
+        const frag = document.createDocumentFragment();
+
+        data.periods.forEach(function (p) {
+          const tr = document.createElement('tr');
+
+          // Cột 1: Tên kỳ nghỉ
+          const tdName = document.createElement('td');
+          tdName.innerHTML =
+            '<div class="period-name-cell">&#9733; ' + p.title + '</div>' +
+            '<div class="period-sub-rule">' + p.rule + '</div>';
+          tr.appendChild(tdName);
+
+          // Cột 2: Thời gian chính thức (Dương & Âm lịch)
+          const tdDates = document.createElement('td');
+          const ul = document.createElement('ul');
+          ul.className = 'period-date-list';
+          p.events.forEach(function (ev) {
+            const li = document.createElement('li');
+            let noteHtml = '';
+            if (ev.weekendRule.isSunday) {
+              noteHtml = '<span class="holiday-item-note note-sun">Trùng CN</span>';
+            } else if (ev.weekendRule.isSatOff) {
+              noteHtml = '<span class="holiday-item-note note-sat-off">Trùng T7 #' + ev.weekendRule.occurrence + '</span>';
+            } else if (ev.weekendRule.isSatWork) {
+              noteHtml = '<span class="holiday-item-note note-sat-work">Thay T7 #' + ev.weekendRule.occurrence + '</span>';
+            }
+
+            const dayLabel = p.events.length > 1 ? ' – ' + ev.name : '';
+            li.innerHTML =
+              '<span class="date-strong">' + ev.weekdayShort + ', ' + ev.formattedDate + '</span>' +
+              '<span class="lunar-inline">(ÂL ' + ev.lunar.fullShort + ')</span>' +
+              '<span>' + dayLabel + '</span>' +
+              noteHtml;
+            ul.appendChild(li);
+          });
+          tdDates.appendChild(ul);
+          tr.appendChild(tdDates);
+
+          // Cột 3: Ngày nghỉ bù
+          const tdComp = document.createElement('td');
+          if (p.comps.length > 0) {
+            const wrap = document.createElement('div');
+            wrap.className = 'comp-pill-box';
+            p.comps.forEach(function (ce) {
+              const line = document.createElement('div');
+              line.className = 'comp-badge-line';
+              line.innerHTML = '&#8635; ' + ce.weekdayShort + ', ' + ce.formattedDate + ' <span style="font-weight:500;">(bù ' + ce.origShortDate + ')</span>';
+              wrap.appendChild(line);
+            });
+            tdComp.appendChild(wrap);
+          } else {
+            const none = document.createElement('span');
+            none.className = 'no-comp-text';
+            none.textContent = state.config.autoCompensatory ? 'Không phát sinh' : 'Đang tắt tính bù';
+            tdComp.appendChild(none);
+          }
+          tr.appendChild(tdComp);
+
+          // Cột 4: Chuỗi ngày nghỉ liên tiếp
+          const tdStreak = document.createElement('td');
+          tdStreak.innerHTML =
+            '<div class="streak-box">' +
+              '<span class="streak-badge">' + p.streakDays + ' ngày liên tiếp</span>' +
+              '<span class="streak-range">' + p.streakRangeText + '</span>' +
+            '</div>';
+          tr.appendChild(tdStreak);
+
+          // Cột 5: Nút Xem trên lịch
+          const tdAct = document.createElement('td');
+          const btnJump = document.createElement('button');
+          btnJump.type = 'button';
+          btnJump.className = 'btn btn-soft btn-sm btn-jump-cal';
+          btnJump.textContent = 'Xem trên lịch';
+          btnJump.addEventListener('click', function () {
+            state.singleYear = p.jumpYear;
+            state.singleMonth = p.jumpMonth;
+            setInlineError(dom.singleErrorBox, '');
+            switchTab('single');
+            showToast('Đã chuyển tới Tháng ' + pad2(p.jumpMonth) + '/' + p.jumpYear + ' (' + p.title + ').', 'success');
+          });
+          tdAct.appendChild(btnJump);
+          tr.appendChild(tdAct);
+
+          frag.appendChild(tr);
+        });
+
+        dom.yearHolidaysTbody.appendChild(frag);
+        updatePrintPeriodInfo();
+      }
+
+      /** Mở Modal chi tiết khi click vào 1 ngày bất kỳ */
+      function openDayDetailModal(dInfo, mStats) {
+        dom.dayModalTitle.textContent = 'Chi tiết ngày ' + dInfo.formattedDate;
 
         let pillClass = 'pill-work';
-        if (dayInfo.type === 'holiday') pillClass = 'pill-holiday';
-        else if (dayInfo.type === 'sunday') pillClass = 'pill-off-sun';
-        else if (dayInfo.type === 'sat-off') pillClass = 'pill-off-sat';
-        else if (dayInfo.type === 'sat-work') pillClass = 'pill-work-sat';
+        let sym = '&#9679; ';
+        if (dInfo.type === 'holiday') { pillClass = 'pill-holiday'; sym = '&#9733; '; }
+        else if (dInfo.type === 'comp') { pillClass = 'pill-comp'; sym = '&#8635; '; }
+        else if (dInfo.type === 'sunday') { pillClass = 'pill-off-sun'; sym = '&#9733; '; }
+        else if (dInfo.type === 'sat-off') { pillClass = 'pill-off-sat'; sym = '&#9733; '; }
+        else if (dInfo.type === 'sat-work') { pillClass = 'pill-work-sat'; sym = '&#9679; '; }
 
-        let extraPillsHtml = '';
-        if (dayInfo.isHoliday && dayInfo.overlapKind === 'sunday') {
-          extraPillsHtml += '<span class="detail-status-pill pill-off-sun">Trùng Chủ Nhật</span>';
-        } else if (dayInfo.isHoliday && dayInfo.overlapKind === 'sat-off') {
-          extraPillsHtml += '<span class="detail-status-pill pill-off-sat">Trùng Thứ 7 nghỉ</span>';
-        } else if (dayInfo.isHoliday && dayInfo.overlapKind === 'sat-work') {
-          extraPillsHtml += '<span class="detail-status-pill pill-work-sat">Thay Thứ 7 đi làm</span>';
+        let extraPills = '';
+        if (dInfo.overlapKind === 'sunday') {
+          extraPills += '<span class="detail-status-pill pill-off-sun">Trùng Chủ Nhật</span>';
+        } else if (dInfo.overlapKind === 'sat-off') {
+          extraPills += '<span class="detail-status-pill pill-off-sat">Trùng Thứ 7 nghỉ</span>';
+        } else if (dInfo.overlapKind === 'sat-work') {
+          extraPills += '<span class="detail-status-pill pill-work-sat">Thay Thứ 7 đi làm</span>';
         }
-        if (dayInfo.isToday) {
-          extraPillsHtml += '<span class="detail-status-pill pill-today">Hôm nay</span>';
+        if (dInfo.isToday) {
+          extraPills += '<span class="detail-status-pill pill-today">Hôm nay</span>';
         }
 
-        let holidayBannerHtml = '';
-        if (dayInfo.isHoliday) {
-          const holidayFullNames = dayInfo.holidays.map(function (h) {
-            return h.name + ' (' + h.basis + ')';
+        let bannerHtml = '';
+        if (dInfo.isHoliday) {
+          const namesHtml = dInfo.holidays.map(function (h) {
+            return '&#9733; ' + h.name + ' <span style="font-weight:500;font-size:0.82rem;">(' + h.basis + ')</span>';
           }).join('<br>');
 
-          let overlapBoxHtml = '';
-          if (dayInfo.overlapKind === 'sunday' || dayInfo.overlapKind === 'sat-off') {
-            overlapBoxHtml =
-              '<div class="detail-overlap-alert">' +
-                'Trùng ngày nghỉ cuối tuần (có thể áp dụng nghỉ bù theo quy định).' +
-              '</div>';
-          } else if (dayInfo.overlapKind === 'sat-work') {
-            overlapBoxHtml =
-              '<div class="detail-replace-alert">' +
-                'Nghỉ Lễ thay cho Thứ 7 đi làm (T7 #' + dayInfo.occurrenceInMonth + ').' +
-              '</div>';
+          let alertBox = '';
+          if (dInfo.overlapKind === 'sunday' || dInfo.overlapKind === 'sat-off') {
+            alertBox = '<div class="detail-alert-inline alert-overlap">' + dInfo.overlapNote + '</div>';
+          } else if (dInfo.overlapKind === 'sat-work') {
+            alertBox = '<div class="detail-alert-inline alert-replace">' + dInfo.overlapNote + '</div>';
           }
 
-          holidayBannerHtml =
-            '<div class="detail-holiday-banner">' +
-              '<div class="detail-holiday-name">&#9733; ' + holidayFullNames + '</div>' +
-              overlapBoxHtml +
+          bannerHtml =
+            '<div class="detail-banner banner-hol">' +
+              '<div class="detail-banner-title">' + namesHtml + '</div>' +
+              alertBox +
+            '</div>';
+        } else if (dInfo.isComp) {
+          bannerHtml =
+            '<div class="detail-banner banner-comp">' +
+              '<div class="detail-banner-title">&#8635; ' + dInfo.compInfo.fullLabel + '</div>' +
+              '<div class="detail-banner-sub">' +
+                'Ngày lễ gốc rơi vào <strong>' + dInfo.compInfo.origOverlapReason + ' (' + dInfo.compInfo.origDateStr + ')</strong> nên được nghỉ bù vào ngày làm việc kế tiếp theo Khoản 3 Điều 111 Bộ luật Lao động.' +
+                (dInfo.overlapNote ? '<br>' + dInfo.overlapNote : '') +
+              '</div>' +
             '</div>';
         }
 
-        const occurrenceRow = dayInfo.occurrenceInMonth
-          ? '<li><span>Thứ tự cuối tuần trong tháng</span><strong>' + dayInfo.weekdayName + ' thứ ' + dayInfo.occurrenceInMonth + '</strong></li>'
+        const occRow = dInfo.occurrence
+          ? '<li><span>Thứ tự cuối tuần trong tháng</span><strong>' + dInfo.weekdayName + ' thứ ' + dInfo.occurrence + '</strong></li>'
           : '<li><span>Phân loại ngày trong tuần</span><strong>Ngày thường (Thứ 2 – Thứ 6)</strong></li>';
 
         dom.dayModalBody.innerHTML =
-          '<div class="detail-date-hero">' + dayInfo.weekdayName + ', ' + dayInfo.formattedDate + '</div>' +
-          '<div class="detail-lunar-sub">Âm lịch: ' + dayInfo.lunar.fullText + '</div>' +
+          '<div class="detail-date-hero">' + dInfo.weekdayName + ', ' + dInfo.formattedDate + '</div>' +
+          '<div class="detail-lunar-sub">Âm lịch: ' + dInfo.lunar.fullText + '</div>' +
           '<div class="detail-pills">' +
-            '<span class="detail-status-pill ' + pillClass + '">' +
-              (dayInfo.isOff ? '&#9733; ' + dayInfo.statusLabel : '&#9679; ' + dayInfo.statusLabel) +
-              (dayInfo.badgeText ? ' &mdash; ' + dayInfo.badgeText : '') +
+            '<span class="detail-status-pill ' + pillClass + '">' + sym + dInfo.statusLabel +
+              (dInfo.badgeText ? ' &mdash; ' + dInfo.badgeText : '') +
             '</span>' +
-            extraPillsHtml +
+            extraPills +
           '</div>' +
-          holidayBannerHtml +
+          bannerHtml +
           '<div class="detail-reason-box">' +
-            '<div class="detail-reason-label">Quy tắc áp dụng</div>' +
-            '<div class="detail-reason-text">' + dayInfo.reason + (dayInfo.overlapNote ? ' ' + dayInfo.overlapNote : '') + '</div>' +
+            '<div class="detail-reason-label">Quy tắc &amp; Lưu ý</div>' +
+            '<div class="detail-reason-text">' + dInfo.reason + '</div>' +
           '</div>' +
           '<ul class="detail-meta-list">' +
-            occurrenceRow +
-            '<li><span>Tuần lịch trong tháng</span><strong>Tuần thứ ' + dayInfo.weekIndexInMonth + '</strong></li>' +
-            '<li><span>Thứ 7 được nghỉ tháng ' + pad2(dayInfo.month) + '</span><strong>' + monthStats.satOffDates.join(', ') + '</strong></li>' +
-            '<li><span>Nghỉ thực tế / Đi làm tháng ' + pad2(dayInfo.month) + '</span><strong>' + monthStats.totalOff + ' nghỉ / ' + monthStats.totalWork + ' làm</strong></li>' +
+            occRow +
+            '<li><span>Tuần lịch trong tháng</span><strong>Tuần thứ ' + dInfo.weekIndexInMonth + '</strong></li>' +
+            '<li><span>Thứ 7 nghỉ tháng ' + pad2(dInfo.month) + '</span><strong>' + mStats.satOffDates.join(', ') + '</strong></li>' +
+            '<li><span>Nghỉ thực tế / Đi làm tháng ' + pad2(dInfo.month) + '</span><strong>' + mStats.totalOff + ' nghỉ / ' + mStats.totalWork + ' làm</strong></li>' +
           '</ul>';
 
         dom.dayModal.classList.add('open');
@@ -3367,135 +4308,129 @@
         dom.dayModal.setAttribute('aria-hidden', 'true');
       }
 
-      /* ========================================================================
-         6. XỬ LÝ SỰ KIỆN, CHỌN NHANH, VUỐT CẢM ỨNG & XUẤT FILE HTML SẠCH
-         ======================================================================== */
+      function renderActiveTab() {
+        if (state.activeTab === 'single') renderSingleMonth();
+        else if (state.activeTab === 'range') renderRangeView();
+        else renderYearSummary();
+      }
 
+      /* ========================================================================
+         8. ĐIỀU HƯỚNG TAB, CHỌN NHANH & XUẤT FILE HTML ĐỘC LẬP
+         ======================================================================== */
       function switchTab(tabName) {
         state.activeTab = tabName;
-        const isSingle = tabName === 'single';
 
-        dom.tabSingle.classList.toggle('active', isSingle);
-        dom.tabSingle.setAttribute('aria-selected', String(isSingle));
-        dom.tabRange.classList.toggle('active', !isSingle);
-        dom.tabRange.setAttribute('aria-selected', String(!isSingle));
+        const tabs = [
+          { key: 'single', tab: dom.tabSingle, panel: dom.panelSingle },
+          { key: 'range', tab: dom.tabRange, panel: dom.panelRange },
+          { key: 'year', tab: dom.tabYear, panel: dom.panelYear }
+        ];
 
-        dom.panelSingle.classList.toggle('hidden', !isSingle);
-        dom.panelRange.classList.toggle('hidden', isSingle);
+        tabs.forEach(function (t) {
+          const isActive = t.key === tabName;
+          t.tab.classList.toggle('active', isActive);
+          t.tab.setAttribute('aria-selected', String(isActive));
+          t.panel.classList.toggle('hidden', !isActive);
+        });
 
-        if (isSingle) {
-          renderSingleMonth();
-        } else {
-          renderRangeView();
-        }
+        renderActiveTab();
       }
 
       function applyRangePreset(presetKey) {
-        let startY = DEFAULT_VIEW.year;
-        let startM = DEFAULT_VIEW.month;
-        let endY = DEFAULT_VIEW.year;
-        let endM = DEFAULT_VIEW.month;
+        let sY = DEFAULT_VIEW.year;
+        let sM = DEFAULT_VIEW.month;
+        let eY = DEFAULT_VIEW.year;
+        let eM = DEFAULT_VIEW.month;
 
         if (presetKey === 'next3') {
-          const endObj = addMonths(startY, startM, 2);
-          endY = endObj.year;
-          endM = endObj.month;
+          const endObj = addMonths(sY, sM, 2);
+          eY = endObj.year;
+          eM = endObj.month;
         } else if (presetKey === 'next6') {
-          const endObj = addMonths(startY, startM, 5);
-          endY = endObj.year;
-          endM = endObj.month;
-        } else if (presetKey === 'year2026') {
-          startY = 2026;
-          startM = 1;
-          endY = 2026;
-          endM = 12;
-        } else if (presetKey === 'currentYear') {
-          const targetYear = Math.max(MIN_YEAR, TODAY.year);
-          startY = targetYear;
-          startM = 1;
-          endY = targetYear;
-          endM = 12;
+          const endObj = addMonths(sY, sM, 5);
+          eY = endObj.year;
+          eM = endObj.month;
+        } else if (presetKey === 'year2027') {
+          sY = 2027; sM = 1; eY = 2027; eM = 12;
+        } else if (presetKey === 'year2028') {
+          sY = 2028; sM = 1; eY = 2028; eM = 12;
+        } else if (presetKey === 'year2029') {
+          sY = 2029; sM = 1; eY = 2029; eM = 12;
         }
 
         state.activePreset = presetKey;
-        dom.rangeStartMonth.value = String(startM);
-        dom.rangeStartYear.value = String(startY);
-        dom.rangeEndMonth.value = String(endM);
-        dom.rangeEndYear.value = String(endY);
+        dom.rangeStartMonth.value = String(sM);
+        dom.rangeStartYear.value = String(sY);
+        dom.rangeEndMonth.value = String(eM);
+        dom.rangeEndYear.value = String(eY);
         renderRangeView();
       }
 
-      /** Xuất file lich_nghi_2026.html sạch sẽ, độc lập để chạy offline hoặc host GitHub Pages */
+      /** Xuất file lich_nghi_2027.html sạch sẽ, độc lập để chạy offline hoặc host GitHub Pages */
       function downloadStandaloneHtml() {
         try {
           const clone = document.documentElement.cloneNode(true);
 
-          // Dọn sạch các container được render động
-          const dynamicIds = [
-            'single-calendar-grid',
+          const clearIds = [
+            'settings-summary-badges',
             'single-stats-grid',
+            'single-calendar-grid',
             'single-holiday-strip',
             'range-summary-grid',
             'range-holiday-strip',
             'range-calendars-grid',
+            'year-overview-grid',
+            'year-holidays-tbody',
             'day-modal-body',
             'toast-container'
           ];
-          dynamicIds.forEach(function (id) {
+          clearIds.forEach(function (id) {
             const el = clone.querySelector('#' + id);
             if (el) el.innerHTML = '';
           });
 
-          const cSingleHolStrip = clone.querySelector('#single-holiday-strip');
-          if (cSingleHolStrip) cSingleHolStrip.classList.add('hidden');
-
-          // Đặt lại công tắc Âm lịch về trạng thái mặc định BẬT
-          const cAppRoot = clone.querySelector('#app-root');
-          if (cAppRoot) cAppRoot.classList.remove('hide-lunar');
-          const cToggleLunar = clone.querySelector('#toggle-lunar');
-          if (cToggleLunar) cToggleLunar.setAttribute('checked', 'checked');
-
-          // Xóa thông báo lỗi & tiêu đề in tạm thời
-          ['single-error-box', 'range-error-box'].forEach(function (id) {
+          ['single-error-box', 'range-error-box', 'year-error-box'].forEach(function (id) {
             const el = clone.querySelector('#' + id);
             if (el) {
               el.textContent = '';
               el.classList.add('hidden');
             }
           });
-          const cPrintInfo = clone.querySelector('#print-period-info');
-          if (cPrintInfo) cPrintInfo.textContent = '';
 
-          // Đóng modal trong bản xuất
-          const clonedModal = clone.querySelector('#day-modal');
-          if (clonedModal) {
-            clonedModal.classList.remove('open');
-            clonedModal.setAttribute('aria-hidden', 'true');
+          const cPrint = clone.querySelector('#print-period-info');
+          if (cPrint) cPrint.textContent = '';
+
+          const cRoot = clone.querySelector('#app-root');
+          if (cRoot) cRoot.classList.remove('hide-lunar');
+
+          const cModal = clone.querySelector('#day-modal');
+          if (cModal) {
+            cModal.classList.remove('open');
+            cModal.setAttribute('aria-hidden', 'true');
           }
 
-          // Đặt lại Tab mặc định về Xem từng tháng
-          const cTabSingle = clone.querySelector('#tab-single');
-          const cTabRange = clone.querySelector('#tab-range');
-          const cPanelSingle = clone.querySelector('#panel-single');
-          const cPanelRange = clone.querySelector('#panel-range');
-          if (cTabSingle) {
-            cTabSingle.classList.add('active');
-            cTabSingle.setAttribute('aria-selected', 'true');
-          }
-          if (cTabRange) {
-            cTabRange.classList.remove('active');
-            cTabRange.setAttribute('aria-selected', 'false');
-          }
-          if (cPanelSingle) cPanelSingle.classList.remove('hidden');
-          if (cPanelRange) cPanelRange.classList.add('hidden');
+          const cPanel = clone.querySelector('#settings-panel');
+          if (cPanel) cPanel.classList.remove('hidden');
 
-          clone.querySelectorAll('[data-preset]').forEach(function (btn) {
+          // Đặt lại Tab mặc định về Tab 1
+          ['single', 'range', 'year'].forEach(function (k) {
+            const t = clone.querySelector('#tab-' + k);
+            const p = clone.querySelector('#panel-' + k);
+            if (t) {
+              t.classList.toggle('active', k === 'single');
+              t.setAttribute('aria-selected', String(k === 'single'));
+            }
+            if (p) p.classList.toggle('hidden', k !== 'single');
+          });
+
+          clone.querySelectorAll('[data-preset], [data-year-quick]').forEach(function (btn) {
             btn.classList.remove('active-preset');
           });
-          const cPrev = clone.querySelector('#btn-prev-month');
-          const cNext = clone.querySelector('#btn-next-month');
-          if (cPrev) cPrev.removeAttribute('disabled');
-          if (cNext) cNext.removeAttribute('disabled');
+
+          ['btn-prev-month', 'btn-next-month', 'btn-prev-year', 'btn-next-year'].forEach(function (id) {
+            const btn = clone.querySelector('#' + id);
+            if (btn) btn.removeAttribute('disabled');
+          });
 
           const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
           const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
@@ -3503,7 +4438,7 @@
 
           const a = document.createElement('a');
           a.href = blobUrl;
-          a.download = 'lich_nghi_2026.html';
+          a.download = 'lich_nghi_2027.html';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -3512,32 +4447,51 @@
             URL.revokeObjectURL(blobUrl);
           }, 1200);
 
-          showToast('Đã tải file lich_nghi_2026.html chạy độc lập ngoại tuyến!', 'success');
+          showToast('Đã tải file lich_nghi_2027.html chạy độc lập 100% offline!', 'success');
         } catch (err) {
-          console.error('Lỗi khi xuất file HTML:', err);
-          showToast('Không thể tải file tự động. Bạn có thể nhấn Ctrl+S để lưu trang này.', 'error');
+          console.error('Lỗi khi tải file HTML:', err);
+          showToast('Không thể tải file tự động. Bạn có thể nhấn Ctrl+S để lưu trang.', 'error');
         }
       }
 
+      /* ========================================================================
+         9. GẮN SỰ KIỆN TƯƠNG TÁC
+         ======================================================================== */
       function bindEvents() {
-        // Chuyển tab
-        dom.tabSingle.addEventListener('click', function () { switchTab('single'); });
-        dom.tabRange.addEventListener('click', function () { switchTab('range'); });
-
-        // Công tắc bật/tắt ngày Âm lịch
-        dom.toggleLunar.addEventListener('change', function () {
-          state.showLunar = this.checked;
-          dom.appRoot.classList.toggle('hide-lunar', !state.showLunar);
-        });
-
-        // In lịch & Tải file HTML
+        // Header actions
         dom.btnPrint.addEventListener('click', function () {
           updatePrintPeriodInfo();
           window.print();
         });
         dom.btnDownload.addEventListener('click', downloadStandaloneHtml);
 
-        // Tab 1: Điều hướng tháng
+        // Thanh cấu hình
+        dom.btnToggleSettings.addEventListener('click', function () {
+          state.settingsOpen = !state.settingsOpen;
+          updateSettingsUI();
+        });
+
+        function onConfigChanged() {
+          state.config.showLunar = dom.cfgLunar.checked;
+          state.config.autoCompensatory = dom.cfgComp.checked;
+          state.config.tetOption = dom.cfgTet.value;
+          state.config.nationalDayOption = dom.cfgNational.value;
+          saveConfig(state.config);
+          updateSettingsUI();
+          renderActiveTab();
+        }
+
+        dom.cfgLunar.addEventListener('change', onConfigChanged);
+        dom.cfgComp.addEventListener('change', onConfigChanged);
+        dom.cfgTet.addEventListener('change', onConfigChanged);
+        dom.cfgNational.addEventListener('change', onConfigChanged);
+
+        // 3 Tab
+        dom.tabSingle.addEventListener('click', function () { switchTab('single'); });
+        dom.tabRange.addEventListener('click', function () { switchTab('range'); });
+        dom.tabYear.addEventListener('click', function () { switchTab('year'); });
+
+        // Tab 1: Điều hướng từng tháng
         dom.btnPrevMonth.addEventListener('click', function () {
           if (state.singleYear === MIN_YEAR && state.singleMonth === 1) return;
           const prev = addMonths(state.singleYear, state.singleMonth, -1);
@@ -3571,15 +4525,15 @@
           renderSingleMonth();
         });
 
-        function handleSingleYearChange() {
+        function handleSingleYearInput() {
           const parsed = parseInt(dom.singleYearInput.value, 10);
           if (isNaN(parsed)) {
-            setInlineError(dom.singleErrorBox, 'Vui lòng nhập năm hợp lệ (từ ' + MIN_YEAR + ' trở đi).');
+            setInlineError(dom.singleErrorBox, 'Vui lòng nhập năm hợp lệ (>= ' + MIN_YEAR + ').');
             dom.singleYearInput.value = String(state.singleYear);
             return;
           }
           if (parsed < MIN_YEAR) {
-            setInlineError(dom.singleErrorBox, 'Chỉ hỗ trợ xem lịch từ năm ' + MIN_YEAR + ' trở đi. Đã giữ ở năm ' + MIN_YEAR + '.');
+            setInlineError(dom.singleErrorBox, 'Lịch chỉ hỗ trợ từ năm ' + MIN_YEAR + ' trở đi. Đã đặt lại năm ' + MIN_YEAR + '.');
             state.singleYear = MIN_YEAR;
             dom.singleYearInput.value = String(MIN_YEAR);
             renderSingleMonth();
@@ -3597,15 +4551,15 @@
           renderSingleMonth();
         }
 
-        dom.singleYearInput.addEventListener('change', handleSingleYearChange);
+        dom.singleYearInput.addEventListener('change', handleSingleYearInput);
         dom.singleYearInput.addEventListener('keydown', function (e) {
           if (e.key === 'Enter') {
-            handleSingleYearChange();
+            handleSingleYearInput();
             dom.singleYearInput.blur();
           }
         });
 
-        // Vuốt trái/phải đổi tháng trên màn hình cảm ứng
+        // Vuốt ngang trên mobile cho Tab 1
         let touchStartX = 0;
         let touchStartY = 0;
         dom.singleCalendarGrid.addEventListener('touchstart', function (e) {
@@ -3619,14 +4573,39 @@
           if (!e.changedTouches || e.changedTouches.length === 0) return;
           const dx = e.changedTouches[0].clientX - touchStartX;
           const dy = e.changedTouches[0].clientY - touchStartY;
-          if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-            if (dx < 0) {
-              dom.btnNextMonth.click();
-            } else if (!dom.btnPrevMonth.disabled) {
-              dom.btnPrevMonth.click();
-            }
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0) dom.btnNextMonth.click();
+            else if (!dom.btnPrevMonth.disabled) dom.btnPrevMonth.click();
           }
         }, { passive: true });
+
+        // Phím mũi tên trái/phải đổi tháng (Tab 1) hoặc đổi năm (Tab 3) trên desktop
+        document.addEventListener('keydown', function (e) {
+          if (dom.dayModal.classList.contains('open')) {
+            if (e.key === 'Escape') closeDayDetailModal();
+            return;
+          }
+          const tag = document.activeElement ? document.activeElement.tagName : '';
+          if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+
+          if (state.activeTab === 'single') {
+            if (e.key === 'ArrowLeft' && !dom.btnPrevMonth.disabled) {
+              e.preventDefault();
+              dom.btnPrevMonth.click();
+            } else if (e.key === 'ArrowRight' && !dom.btnNextMonth.disabled) {
+              e.preventDefault();
+              dom.btnNextMonth.click();
+            }
+          } else if (state.activeTab === 'year') {
+            if (e.key === 'ArrowLeft' && !dom.btnPrevYear.disabled) {
+              e.preventDefault();
+              dom.btnPrevYear.click();
+            } else if (e.key === 'ArrowRight' && !dom.btnNextYear.disabled) {
+              e.preventDefault();
+              dom.btnNextYear.click();
+            }
+          }
+        });
 
         // Tab 2: Tra cứu khoảng thời gian
         dom.btnRangeSearch.addEventListener('click', function () {
@@ -3660,39 +4639,86 @@
           });
         });
 
-        // Đóng modal
+        // Tab 3: Tổng hợp Lễ/Tết năm
+        dom.btnPrevYear.addEventListener('click', function () {
+          if (state.summaryYear <= MIN_YEAR) return;
+          state.summaryYear--;
+          setInlineError(dom.yearErrorBox, '');
+          renderYearSummary();
+        });
+
+        dom.btnNextYear.addEventListener('click', function () {
+          if (state.summaryYear >= MAX_YEAR) return;
+          state.summaryYear++;
+          setInlineError(dom.yearErrorBox, '');
+          renderYearSummary();
+        });
+
+        function handleSummaryYearInput() {
+          const parsed = parseInt(dom.summaryYearInput.value, 10);
+          if (isNaN(parsed)) {
+            setInlineError(dom.yearErrorBox, 'Vui lòng nhập năm hợp lệ (>= ' + MIN_YEAR + ').');
+            dom.summaryYearInput.value = String(state.summaryYear);
+            return;
+          }
+          if (parsed < MIN_YEAR) {
+            setInlineError(dom.yearErrorBox, 'Chỉ hỗ trợ tổng hợp từ năm ' + MIN_YEAR + ' trở đi.');
+            state.summaryYear = MIN_YEAR;
+            renderYearSummary();
+            return;
+          }
+          if (parsed > MAX_YEAR) {
+            setInlineError(dom.yearErrorBox, 'Năm tối đa hỗ trợ là ' + MAX_YEAR + '.');
+            state.summaryYear = MAX_YEAR;
+            renderYearSummary();
+            return;
+          }
+          setInlineError(dom.yearErrorBox, '');
+          state.summaryYear = parsed;
+          renderYearSummary();
+        }
+
+        dom.summaryYearInput.addEventListener('change', handleSummaryYearInput);
+        dom.summaryYearInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            handleSummaryYearInput();
+            dom.summaryYearInput.blur();
+          }
+        });
+
+        dom.yearQuickButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.summaryYear = parseInt(this.getAttribute('data-year-quick'), 10);
+            setInlineError(dom.yearErrorBox, '');
+            renderYearSummary();
+          });
+        });
+
+        // Modal close
         dom.btnCloseModal.addEventListener('click', closeDayDetailModal);
         dom.btnCloseModalX.addEventListener('click', closeDayDetailModal);
         dom.dayModal.addEventListener('click', function (e) {
-          if (e.target === dom.dayModal) {
-            closeDayDetailModal();
-          }
-        });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && dom.dayModal.classList.contains('open')) {
-            closeDayDetailModal();
-          }
+          if (e.target === dom.dayModal) closeDayDetailModal();
         });
       }
 
       /* ========================================================================
-         7. KHỞI TẠO ỨNG DỤNG
+         10. KHỞI TẠO ỨNG DỤNG
          ======================================================================== */
       function init() {
         try {
           populateMonthSelects();
 
-          const displayCurrentYear = Math.max(MIN_YEAR, TODAY.year);
-          dom.btnPresetCurrentYear.textContent = 'Cả năm hiện tại (' + displayCurrentYear + ')';
-
           dom.rangeStartMonth.value = String(state.rangeStartMonth);
           dom.rangeStartYear.value = String(state.rangeStartYear);
           dom.rangeEndMonth.value = String(state.rangeEndMonth);
           dom.rangeEndYear.value = String(state.rangeEndYear);
+          dom.summaryYearInput.value = String(state.summaryYear);
 
-          dom.toggleLunar.checked = state.showLunar;
-          dom.appRoot.classList.toggle('hide-lunar', !state.showLunar);
+          // Nhãn nút Hôm nay tự thích ứng nếu ngày hệ thống < 2027
+          dom.btnTodayMonth.textContent = TODAY.year < MIN_YEAR ? 'Về 01/2027' : 'Hôm nay';
 
+          updateSettingsUI();
           bindEvents();
           renderSingleMonth();
         } catch (err) {
